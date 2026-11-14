@@ -23,7 +23,8 @@ export function PressSection() {
             data-reveal
             style={{ '--reveal-delay': '100ms' } as CSSProperties}
           >
-            Selected coverage of <cite className="not-italic">Stick Together</cite> and{' '}
+            Selected coverage of <cite className="not-italic">Blocked</cite>,{' '}
+            <cite className="not-italic">Stick Together</cite>, and{' '}
             <cite className="not-italic">Money on My Mind</cite>.
           </p>
         </div>

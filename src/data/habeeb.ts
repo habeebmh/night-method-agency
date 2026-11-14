@@ -87,9 +87,9 @@ export const habeebPressQuotes = [
   },
   {
     publication: 'Grauu',
-    quote: 'DJ setlerinde peak anlarda ya da geçişlerde kullanılabilecek bir seçenek haline geliyor.',
-    translation: 'It becomes an option that can be used during peak moments or transitions in DJ sets.',
-    href: 'https://grauu.com/habeeb-money-on-my-mind',
+    quote: 'Tech house ritimleri ve jackin house melodileri, enerjik bas hatlarıyla birleşerek akıcı bir akış yaratıyor.',
+    translation: 'Tech house rhythms and jackin house melodies combine with energetic basslines to create a smooth flow.',
+    href: 'https://grauu.com/habeeb-blocked',
   },
 ]
 
