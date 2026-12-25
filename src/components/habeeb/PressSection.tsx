@@ -2,6 +2,7 @@ import { habeebPressQuotes } from '../../data/habeeb'
 import styles from './HabeebSections.module.css'
 
 const [leadQuote, ...otherQuotes] = habeebPressQuotes
+const quoteLanguages: Record<string, string> = { Extravafrench: 'fr', 'Beat For Beat': 'pt', Grauu: 'tr' }
 
 export function PressSection() {
   return (
@@ -24,7 +25,7 @@ export function PressSection() {
             <a className="link title-m" href={item.href} rel="noreferrer" target="_blank">{item.publication}</a>
           </figcaption>
           <div>
-            <blockquote className="lede">“{item.quote}”</blockquote>
+            <blockquote className="lede" lang={quoteLanguages[item.publication]}>“{item.quote}”</blockquote>
             {item.translation ? <p className={styles.translation}>English: {item.translation}</p> : null}
           </div>
         </figure>

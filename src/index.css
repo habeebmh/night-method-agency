@@ -32,6 +32,7 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3, .title-xl, .title-l, .title-m { font-weight: 635; letter-spacing: -0.024em; line-height: 0.99; text-wrap: balance; overflow-wrap: break-word; }
 p { text-wrap: pretty; }
 ::selection { background: var(--ink); color: var(--night); }
+.on-paper ::selection { background: var(--ink-paper); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
 .on-paper :focus-visible { outline-color: var(--ink-paper); }
 .wrap { width: calc(100% - 2 * var(--gut)); margin-inline: auto; }
