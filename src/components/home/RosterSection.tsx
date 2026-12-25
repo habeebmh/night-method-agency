@@ -13,7 +13,7 @@ export function RosterSection() {
         <p className={styles.genres}>Tech House / UK Speed Garage / Bassline</p>
         <BrandButton href="/habeeb" variant="secondary">See artist profile</BrandButton>
       </div>
-      <a className={`${styles.photoLink} ${styles.portraitView}`} href="/habeeb">
+      <a className={`${styles.photoLink} ${styles.portraitView}`} href="/habeeb" aria-label="See Habeeb’s artist profile">
         <img
           src="/images/habeeb-headphones-retouched.webp"
           width={1024}
@@ -24,7 +24,7 @@ export function RosterSection() {
           loading="lazy"
         />
       </a>
-      <a className={`${styles.photoLink} ${styles.boothView}`} href="/habeeb">
+      <a className={`${styles.photoLink} ${styles.boothView}`} href="/habeeb" aria-label="See Habeeb’s artist profile">
         <img
           src="/images/booth.webp"
           width={1600}

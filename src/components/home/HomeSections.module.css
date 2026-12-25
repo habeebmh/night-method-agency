@@ -67,6 +67,7 @@
 .briefGrid { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
 .briefGrid h2 { max-width: 12ch; }
 .briefGrid ul { display: grid; gap: .32em; }
+.briefLead { margin-bottom: 16px; color: var(--muted); }
 
 .contact { display: grid; gap: clamp(40px, 5vw, 72px); padding-block: clamp(96px, 13vw, 208px); }
 .contact h2 { max-width: 22ch; }
@@ -82,7 +83,7 @@
 }
 
 @media (max-width: 760px) {
-  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 100vh; min-height: 100svh; padding: var(--nav) 0 0; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 100vh; min-height: 100dvh; padding: var(--nav) 0 0; }
   .heroPhoto { position: relative; inset: auto; flex: 1 0 300px; }
   .heroPhoto img { position: absolute; inset: 0; }
   .heroPhoto::after { display: none; }

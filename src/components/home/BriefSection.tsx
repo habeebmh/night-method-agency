@@ -6,9 +6,12 @@ export function BriefSection() {
     <section className={styles.brief}>
       <div className={`wrap ${styles.briefGrid}`}>
         <h2 className="title-m">Send the music. Tell us what’s next.</h2>
-        <ul className="title-l">
-          {briefItems.map((item) => <li key={item}>{item}</li>)}
-        </ul>
+        <div>
+          <p className={styles.briefLead}>Include</p>
+          <ul className="title-l">
+            {briefItems.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
       </div>
     </section>
   )

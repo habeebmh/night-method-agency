@@ -30,7 +30,8 @@ export function ReframePhoto(props: ReframePhotoProps) {
       request = 0
       const rect = trackElement.getBoundingClientRect()
       const distance = rect.height - frameElement.offsetHeight
-      const scale = distance > 1 ? scaleAt(-rect.top / distance) : 1
+      const pinTop = parseFloat(getComputedStyle(frameElement).top) || 0
+      const scale = distance > 1 ? scaleAt((pinTop - rect.top) / distance) : 1
       frameElement.style.setProperty('--reframe-scale', String(scale))
     }
     const schedule = () => {
