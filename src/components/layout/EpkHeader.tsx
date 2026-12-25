@@ -1,9 +1,11 @@
+import { clsx } from 'clsx'
 import { Download } from 'lucide-react'
-import type { MouseEventHandler } from 'react'
+import { useEffect, useState, type MouseEventHandler } from 'react'
 import { Link } from 'react-router-dom'
 import { habeebPdfHref } from '../../config'
 import { ApiSpinner } from '../shared/ApiSpinner'
 import { BrandButton } from '../shared/BrandButton'
+import epkStyles from './EpkHeader.module.css'
 import styles from './Layout.module.css'
 
 type EpkHeaderProps = {
@@ -12,8 +14,17 @@ type EpkHeaderProps = {
 }
 
 export function EpkHeader({ isPdfLoading, onPdfClick }: EpkHeaderProps) {
+  const [isOverHero, setIsOverHero] = useState(false)
+
+  useEffect(() => {
+    const sync = () => setIsOverHero(window.scrollY < 40)
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    return () => window.removeEventListener('scroll', sync)
+  }, [])
+
   return (
-    <header className={styles.header}>
+    <header className={clsx(styles.header, epkStyles.header, isOverHero && epkStyles.overHero)}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <nav className={styles.nav} aria-label="Artist navigation">
         <Link className={styles.brand} to="/">Night Method</Link>

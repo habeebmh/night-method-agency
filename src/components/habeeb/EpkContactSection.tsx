@@ -11,33 +11,34 @@ type EpkContactSectionProps = {
 
 export function EpkContactSection({ isPdfLoading, onPdfClick }: EpkContactSectionProps) {
   return (
-    <section id="contact" className={styles.booking}>
-      <div className={styles.bookingCopy}>
-        <h2 className={`title-xl ${styles.bookingTitle}`}>Book Habeeb.</h2>
-        <div className={styles.bookingDetails}>
-          <p className="lede">Bookings, press, and management inquiries.</p>
-          <p>For routing, press materials, performance context, or direct artist inquiries, contact Night Method Agency.</p>
-          <div className={styles.actions}>
-            <BrandButton href={`mailto:${habeebEmail}`}>Email Night Method</BrandButton>
-            <BrandButton variant="secondary" href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-busy={isPdfLoading}>
-              {isPdfLoading ? 'Preparing PDF' : 'Download press kit'}
-              {isPdfLoading ? <ApiSpinner /> : null}
-            </BrandButton>
-            <a className="link" href={`mailto:${habeebEmail}`}>Contact the agency</a>
-          </div>
-          <p className={styles.credit}>Electronic press kit prepared by Night Method Agency.</p>
-        </div>
-      </div>
-      <div className={styles.bookingPhoto}>
+    <section id="contact" className={styles.booking} data-drift>
+      <h2 className={styles.bookingTitle}>
+        <span className={styles.line} data-arrive="rise">Book</span>{' '}
+        <span className={styles.line} data-arrive="rise" data-delay="120">Habeeb.</span>
+      </h2>
+      <div className={styles.bookingFigure}>
         <img
-          src="/images/habeeb-headphones-retouched.webp"
-          srcSet="/images/habeeb-headphones-retouched-800.webp 800w, /images/habeeb-headphones-retouched.webp 1024w"
-          sizes="(max-width: 760px) 100vw, max(42vw, 67vh)"
+          src="/images/habeeb-headphones-cutout.webp"
+          srcSet="/images/habeeb-headphones-cutout-800.webp 800w, /images/habeeb-headphones-cutout.webp 1024w"
+          sizes="(max-width: 760px) 100vw, 50vw"
           alt="Retouched portrait of Habeeb with headphones around his neck"
           width={1024}
           height={1536}
           loading="lazy"
         />
+      </div>
+      <div className={styles.bookingDetails}>
+        <p className="lede">Bookings, press, and management inquiries.</p>
+        <p>For routing, press materials, performance context, or direct artist inquiries, contact Night Method Agency.</p>
+        <div className={styles.actions}>
+          <BrandButton className={styles.emailAction} href={`mailto:${habeebEmail}`}>Email Night Method</BrandButton>
+          <BrandButton variant="secondary" href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-busy={isPdfLoading}>
+            {isPdfLoading ? 'Preparing PDF' : 'Download press kit'}
+            {isPdfLoading ? <ApiSpinner /> : null}
+          </BrandButton>
+          <a className="link" href={`mailto:${habeebEmail}`}>Contact the agency</a>
+        </div>
+        <p className={styles.credit}>Electronic press kit prepared by Night Method Agency.</p>
       </div>
     </section>
   )

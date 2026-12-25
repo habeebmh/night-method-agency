@@ -9,22 +9,22 @@ const musicLinks = [
 
 export function SoundSection() {
   return (
-    <section id="music" className={`on-paper ${styles.sound}`}>
-      <div className={`wrap ${styles.soundGrid}`}>
-        <h2 className={`title-l ${styles.soundTitle}`}>Music with feeling.</h2>
+    <section id="music" className={styles.sound}>
+      <div className={`wrap ${styles.soundIntro}`}>
+        <h2 className={styles.soundTitle} data-arrive="rise">Music with feeling.</h2>
         <ul className={`lede ${styles.soundList}`}>
           {habeebSounds.map((sound) => <li key={sound}>{sound}</li>)}
         </ul>
-        <div className={styles.listen}>
-          <h3 className={styles.listenTitle}>Listen &amp; follow</h3>
-          <ul className="title-l">
-            {musicLinks.map((link) => (
-              <li key={link.label}>
-                <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      </div>
+      <div className={`wrap ${styles.listen}`}>
+        <h3 className="title-m">Listen &amp; follow</h3>
+        <ul className={styles.platforms}>
+          {musicLinks.map((link) => (
+            <li key={link.label}>
+              <a href={link.href} target="_blank" rel="noreferrer"><span>{link.label}</span></a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

@@ -6,30 +6,43 @@ const quoteLanguages: Record<string, string> = { Extravafrench: 'fr', 'Beat For 
 
 export function PressSection() {
   return (
-    <section id="press" className={`wrap ${styles.press}`}>
-      <div className={styles.pressIntro}>
-        <h2 className="title-m">In the press.</h2>
+    <section id="press" className={styles.press}>
+      <div className={`wrap ${styles.pressIntro}`}>
+        <h2 className="title-l" data-arrive="rise">In the press.</h2>
         <p>
           Selected coverage of <cite>Blocked</cite>, <cite>Stick Together</cite>, and <cite>Money on My Mind</cite>.
         </p>
       </div>
-      <figure className={styles.leadQuote}>
-        <blockquote className="title-l">“{leadQuote.quote}”</blockquote>
-        <figcaption>
-          <a className="link lede" href={leadQuote.href} rel="noreferrer" target="_blank">{leadQuote.publication}</a>
-        </figcaption>
-      </figure>
-      {otherQuotes.map((item) => (
-        <figure className={styles.quote} key={item.publication}>
+      <div className={styles.leadPress} data-drift>
+        <div className={styles.leadPhoto} data-arrive="open">
+          <img
+            src="/images/street-portrait.webp"
+            srcSet="/images/street-portrait-800.webp 800w, /images/street-portrait.webp 2400w"
+            sizes="max(100vw, 160vh)"
+            width={2400}
+            height={1731}
+            alt="NY Vice crowd seen from behind a booth"
+            loading="lazy"
+          />
+        </div>
+        <figure className={styles.leadQuote}>
+          <blockquote data-arrive="settle">“{leadQuote.quote}”</blockquote>
           <figcaption>
-            <a className="link title-m" href={item.href} rel="noreferrer" target="_blank">{item.publication}</a>
+            <a className="link lede" href={leadQuote.href} rel="noreferrer" target="_blank">{leadQuote.publication}</a>
           </figcaption>
-          <div>
-            <blockquote className="lede" lang={quoteLanguages[item.publication]}>“{item.quote}”</blockquote>
-            {item.translation ? <p className={styles.translation}>English: {item.translation}</p> : null}
-          </div>
         </figure>
-      ))}
+      </div>
+      <div className={`wrap ${styles.quotes}`}>
+        {otherQuotes.map((item) => (
+          <figure className={styles.quote} key={item.publication} data-arrive="settle">
+            <blockquote lang={quoteLanguages[item.publication]}>“{item.quote}”</blockquote>
+            {item.translation ? <p className={styles.translation}>English: {item.translation}</p> : null}
+            <figcaption>
+              <a className="link lede" href={item.href} rel="noreferrer" target="_blank">{item.publication}</a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   )
 }

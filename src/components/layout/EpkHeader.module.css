@@ -1,0 +1,5 @@
+header.header { background: transparent; border-bottom: 0; }
+.header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--night); transition: opacity 300ms var(--ease); }
+.overHero { color: var(--ink-paper); }
+.overHero::before { opacity: 0; }
+.overHero :focus-visible { outline-color: var(--ink-paper); }
