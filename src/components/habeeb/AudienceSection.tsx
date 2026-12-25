@@ -5,7 +5,7 @@ import styles from './HabeebSections.module.css'
 export function AudienceSection() {
   return (
     <section id="audience" className={`on-paper ${styles.audience}`}>
-      <div className={`wrap ${styles.audienceGrid}`}>
+      <div className="wrap">
         <h2 className="title-l" data-arrive="rise">Audience</h2>
         <Suspense fallback={<AudienceStatsLoading />}>
           <LiveAudienceStats />

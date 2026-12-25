@@ -3,3 +3,7 @@ header.header { background: transparent; border-bottom: 0; }
 .overHero { color: var(--ink-paper); }
 .overHero::before { opacity: 0; }
 .overHero :focus-visible { outline-color: var(--ink-paper); }
+@media not ((max-width: 760px) or (max-aspect-ratio: 5/4)) {
+  .overHero .actions { color: var(--ink); }
+  .overHero .actions :focus-visible { outline-color: var(--ink); }
+}

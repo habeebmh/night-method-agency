@@ -1,7 +1,7 @@
 import { BrandButton } from '../shared/BrandButton'
 import styles from './HabeebSections.module.css'
 
-const heroSizes = '(max-width: 760px) 210vw, max(100vw, 150vh)'
+const heroSizes = '(max-width: 760px), (max-aspect-ratio: 5/4) 170vw, 69vw'
 
 export function HabeebHero() {
   return (
@@ -33,6 +33,16 @@ export function HabeebHero() {
         </div>
       </div>
       <div className={styles.heroCopy}>
+        <img
+          className={styles.heroCrowd}
+          src="/images/stage.webp"
+          srcSet="/images/stage-800.webp 800w, /images/stage.webp 2600w"
+          sizes="130vh"
+          alt="A crowd dancing beneath blue and purple club lights"
+          width={2600}
+          height={2009}
+          loading="lazy"
+        />
         <p className={styles.heroRole}>Electronic artist &amp; DJ · Dallas, Texas</p>
         <p>Tech House / UK Speed Garage / Bassline</p>
         <BrandButton className={styles.heroAction} href="#contact">Book Habeeb</BrandButton>

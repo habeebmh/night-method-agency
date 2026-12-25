@@ -18,7 +18,7 @@ export function PressSection() {
           <img
             src="/images/street-portrait.webp"
             srcSet="/images/street-portrait-800.webp 800w, /images/street-portrait.webp 2400w"
-            sizes="max(100vw, 160vh)"
+            sizes="max(107vw, 163vh)"
             width={2400}
             height={1731}
             alt="NY Vice crowd seen from behind a booth"

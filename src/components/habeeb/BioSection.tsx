@@ -14,7 +14,7 @@ export function BioSection() {
         <img
           src="/images/habeeb-portrait-retouched.webp"
           srcSet="/images/habeeb-portrait-retouched-800.webp 800w, /images/habeeb-portrait-retouched.webp 1024w"
-          sizes="(max-width: 760px) 100vw, 42vw"
+          sizes="(max-width: 760px) 100vw, 45vw"
           alt="Studio portrait of Habeeb in a black shirt"
           width={1024}
           height={1536}
