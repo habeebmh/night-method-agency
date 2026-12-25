@@ -74,6 +74,7 @@
 - [ ] **Step 1:** `src/data/home.ts`: remove the `lucide-react` imports and the `icon` field from `services`; remove `eyebrow` and the unused first and third `imagePanels`; add `export const briefItems = ['Links', 'Timeline', 'City', 'What needs managing']`. `rosterTags` stays.
 - [ ] **Step 2:** `HomeHero`: the `ts-horizon` grid from `.taste-skill/start/horizon-mid-right/opening.css` (columns `2fr 1fr 3fr`, title in the right column, vertically centred; phone layout per its `max-width: 760px` block) without the in-hero menu. Photo `stage.webp` full bleed, `fetchPriority="high"`, a gradient scrim `linear-gradient(90deg in oklch, transparent 35%, var(--night) 100%)` at 0.7 opacity under the text so the paragraph passes 4.5:1. h1 keeps `id="main-content" tabIndex={-1}`. Button label "Email Night Method". Entrance: text block fades and rises 12px once, 500ms, `--ease`.
 - [ ] **Step 3:** Sections 2 to 8 per the spec. Sections 4 and 5 carry `.on-paper`. Section 3 uses `ReframePhoto`. Section 3 is `<section id="press-kit" data-signature data-own>` (the taste gate reads these two attributes). Photos that link zoom to 1.03 inside an `overflow: hidden` frame on hover, 300ms.
+- [ ] **Step 3b:** In `src/index.css` add `.on-paper :focus-visible { outline-color: var(--ink-paper); }`. The `--signal` ring is 2.71:1 on `--paper`, under the 3:1 a focus indicator needs, so on paper the ring is ink. This is a recorded departure from the spec's signal-ring rule.
 - [ ] **Step 4:** Every section fits between 320px and 1920px wide with no horizontal scroll; under 760px all multi-column layouts stack, text first (except the opening, photo first).
 - [ ] **Step 5:** Run `npm run lint && npx tsc -b && npx vite build`. Expected: all exit 0. `grep -rn "data-moment\|data-scroll-photo\|ArrowUpRight" src/components/home src/pages/HomePage.tsx` prints nothing.
 - [ ] **Step 6:** Commit: `git add -A && git commit -m "Redesign homepage"`.
@@ -95,6 +96,7 @@
 - [ ] **Step 1:** Opening on `habeeb-live-retouched.webp`: title "Habeeb" in `--ink-paper` on the sky, upper right; role and genre lines; "Book Habeeb" primary button. No scrim over the sky; check 4.5:1 for the small lines and move them onto the page colour below the photo if they fail.
 - [ ] **Step 2:** Sections 2 to 8 per the spec. Sections 4 and 5 carry `.on-paper`. Section 7 uses `ReframePhoto` for its lead photo, then a grid of the remaining photographs with no repeated photo on the page.
 - [ ] **Step 3:** `EpkHeader`: "Night Method" left; right side "Book Habeeb" (primary, links to the booking section id) and the existing PDF button (secondary) with its fallback logic unchanged.
+- [ ] **Step 3b:** `src/components/shared/ApiSpinner.module.css`: replace the lime colours with `currentColor`.
 - [ ] **Step 4:** Remove the alias variables from `src/index.css`; `grep -rn "var(--p-\|--font-display\|--font-text\|--r-btn\|--btn-h" src` prints nothing.
 - [ ] **Step 5:** Run `npm run lint && npx tsc -b && npx vite build`. Expected: all exit 0.
 - [ ] **Step 6:** Commit: `git add -A && git commit -m "Redesign Habeeb EPK page"`.
@@ -107,6 +109,7 @@
 
 - [ ] **Step 1:** 404 on `--night`: the existing three lines of copy, title at `.title-xl`, one primary button, same header and footer as the homepage.
 - [ ] **Step 2:** For each file in `public/images` (not `public/images/pdf`), `grep -rn "<filename>" src index.html functions scripts`; delete files with no hit.
+- [ ] **Step 2b:** Delete `scripts/check-motion-lifecycle.cjs` and `scripts/scroll-reveal-probe.js` (they test the removed kit loader; neither is in `package.json`). This is the one exception to the do-not-touch rule for `scripts/`.
 - [ ] **Step 3:** Run `impeccable polish` on both pages and apply its findings that do not conflict with the spec.
 - [ ] **Step 4:** Run `npm run lint && npx tsc -b && npx vite build`. Expected: all exit 0.
 - [ ] **Step 5:** Commit: `git add -A && git commit -m "Redesign 404 page and remove unused assets"`.
