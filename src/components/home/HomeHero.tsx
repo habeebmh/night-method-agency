@@ -11,16 +11,18 @@ export function HomeHero() {
           width={2600}
           height={2009}
           srcSet="/images/stage-800.webp 800w, /images/stage.webp 2600w"
-          sizes="(max-width: 760px) 100vw, max(100vw, 130vh)"
+          sizes="(max-width: 760px) 200vw, max(100vw, 130vh)"
           alt="A crowd dancing beneath blue and purple club lights"
           fetchPriority="high"
         />
       </div>
-      <div className={styles.heroCopy}>
-        <h1 id="main-content" tabIndex={-1} className="title-xl">Artist management and bookings.</h1>
+      <h1 id="main-content" tabIndex={-1} className={styles.heroTitle}>
+        <span>Management for the</span> <span>hours after midnight.</span>
+      </h1>
+      <div className={styles.heroFoot}>
         <p className="lede">
-          Night Method is an artist management office. Bookings, label inquiries and press come
-          through here.
+          Night Method is a small artist management office in Dallas, Texas. Bookings, releases and
+          press come through here, and a person reads every email.
         </p>
         <BrandButton href={`mailto:${email}`}>Email Night Method</BrandButton>
       </div>
