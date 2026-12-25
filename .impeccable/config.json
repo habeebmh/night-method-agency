@@ -1,0 +1,33 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "public/assets/taste/moments/word-highlight/demo.html"
+        ],
+        "createdAt": "2026-12-05T18:05:10.685Z",
+        "reason": "Agent triage: bundled Taste Skill moment demo, explicitly titled moment demo and branded Relay; not referenced by application source or entry page. Preserve vendor demonstration unchanged."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "public/assets/taste/moments/word-highlight/demo.html"
+        ],
+        "createdAt": "2026-12-05T18:05:10.700Z",
+        "reason": "Agent triage: bundled Taste Skill demonstration includes a mock dashboard h4 inside its hero. This is vendor demo markup, not the site navigation outline; application does not reference this demo. Preserve vendor code."
+      }
+    ]
+  }
+}

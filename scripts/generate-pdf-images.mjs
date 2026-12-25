@@ -1,13 +1,13 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { stripJpegMetadata } from '../functions/src/epkPdf.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = resolve(root, 'public/images/pdf')
 const functionOutDir = resolve(root, 'functions/assets/pdf')
 const outDirs = [outDir, functionOutDir]
-const grayscaleProfile = '/System/Library/ColorSync/Profiles/Generic Gray Gamma 2.2 Profile.icc'
 
 const images = [
   {
@@ -19,11 +19,6 @@ const images = [
     source: 'public/images/street-portrait.webp',
     output: 'street-portrait.jpg',
     maxPixels: 1000,
-    crop: {
-      height: 721,
-      width: 176,
-    },
-    grayscale: true,
   },
   {
     source: 'public/images/stage.webp',
@@ -53,20 +48,7 @@ for (const image of images) {
       output,
     ])
 
-    if (image.crop) {
-      execFileSync('sips', [
-        '-c',
-        String(image.crop.height),
-        String(image.crop.width),
-        output,
-        '--out',
-        output,
-      ])
-    }
-
-    if (image.grayscale) {
-      execFileSync('sips', ['-m', grayscaleProfile, output, '--out', output])
-    }
+    writeFileSync(output, stripJpegMetadata(readFileSync(output)))
   }
 }
 

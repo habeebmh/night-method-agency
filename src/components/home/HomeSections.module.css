@@ -1,145 +1,532 @@
 .hero {
+  height: 100svh;
+  padding-top: calc(var(--nav) + 24px);
+  padding-bottom: 24px;
+}
+
+.heroFrame {
   position: relative;
-  min-height: 100svh;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
   overflow: hidden;
 }
 
-.contact {
-  position: relative;
-  min-height: 92svh;
-  overflow: hidden;
+.heroVisual {
+  position: absolute;
+  inset: 0;
 }
 
-.heroImage,
-.backgroundImage {
+.heroVisual::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(0 0 0 / 30%);
+  content: '';
+  pointer-events: none;
+}
+
+.heroImage {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 75%;
+  z-index: 0;
 }
 
-.heroOverlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(7, 6, 5, 0.92), rgba(7, 6, 5, 0.58) 42%, rgba(7, 6, 5, 0.2)),
-    linear-gradient(0deg, rgba(7, 6, 5, 0.92), rgba(7, 6, 5, 0) 36%);
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 52%);
+  padding: 36px 40px 40px;
+  color: var(--p-inv-ink);
+  background: var(--p-inv-bg);
 }
 
-.contactOverlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(10, 9, 8, 0.95), rgba(10, 9, 8, 0.72), rgba(10, 9, 8, 0.35)),
-    linear-gradient(0deg, rgba(10, 9, 8, 0.94), rgba(10, 9, 8, 0) 48%);
+.heroCopy h1 {
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4.7vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
-.eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+.heroCopy p {
+  max-width: 46ch;
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-.green {
-  color: #c7ff5c;
+.heroAction,
+.contactAction {
+  margin-top: 28px;
+  background: var(--p-action);
+  color: var(--p-action-ink);
+  border-color: var(--p-action);
 }
 
-.red {
-  color: #d94b2b;
-}
-
-.paleSection {
-  background: #f5f1e8;
-  color: #171310;
-}
-
-.darkSection {
-  background: #0a0908;
-  color: #f5f1e8;
-}
-
+.work,
+.services,
 .roster {
-  display: grid;
   min-height: 100svh;
-  grid-template-columns: 1fr;
-  background: #10100e;
+  height: 100svh;
+  padding-top: calc(var(--nav) + 32px);
+  padding-bottom: 48px;
+  scroll-margin-top: 0;
 }
 
-.segment {
-  display: grid;
-  min-height: 100svh;
-  grid-template-columns: 1fr;
-  background: #0a0908;
-}
-
-.segmentImage {
-  position: relative;
-  min-height: 62svh;
-  overflow: hidden;
-}
-
-.segmentCopy {
-  position: relative;
+.sectionWrap {
+  height: 100%;
   display: flex;
-  min-height: 82svh;
   flex-direction: column;
-  justify-content: space-between;
+}
+
+.sectionTitle,
+.contactTitle {
+  flex: 0 0 auto;
+  max-width: 19ch;
+  margin: 0 0 40px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.1vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.workGrid {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 40px;
+}
+
+.workArticle {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  column-gap: 40px;
+}
+
+.workArticle h3,
+.privateRoster h3 {
+  max-width: 26ch;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.workCopy,
+.privateRoster p,
+.contactCopy p {
+  margin-top: 16px;
+  max-width: 58ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.inlineList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin: 20px 0 24px;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--p-muted);
+}
+
+.workImage,
+.rosterImage {
+  position: relative;
+  min-height: 0;
   overflow: hidden;
-  padding: 4rem 1.25rem;
+}
+
+.workImage {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  flex: 1;
+  min-height: 180px;
+}
+
+.workImage img,
+.rosterImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.workImage img {
+  object-position: center 80%;
+}
+
+.services {
+  background: var(--p-surface);
+}
+
+.serviceRows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid color-mix(in srgb, var(--p-ink) 30%, transparent);
+}
+
+.serviceRow {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 24px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 30%, transparent);
+}
+
+.serviceRow h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.serviceRow p {
+  max-width: 54ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.rosterGrid {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
 }
 
 .rosterImage {
-  position: relative;
-  min-height: 62svh;
-  overflow: hidden;
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.rosterImage img {
+  object-position: center 80%;
+  transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.rosterImage:hover img {
+  transform: scale(1.025);
+}
+
+.rosterImage:focus-visible {
+  outline: 3px solid var(--p-ink);
+  outline-offset: 5px;
 }
 
 .rosterCopy {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
-  min-height: 82svh;
   flex-direction: column;
   justify-content: space-between;
-  padding: 4rem 1.25rem;
+  gap: 40px;
 }
 
-@media (min-width: 640px) {
-  .segmentCopy,
-  .rosterCopy {
-    padding-right: 2rem;
-    padding-left: 2rem;
+.artistName {
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.artistDescription {
+  margin-top: 24px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.artistGenres {
+  margin-top: 8px;
+  margin-bottom: 28px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--p-muted);
+}
+
+.privateRoster {
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--p-ink) 30%, transparent);
+}
+
+.privateRoster .inlineList {
+  margin-bottom: 0;
+}
+
+.contact {
+  --focus-color: var(--p-action);
+  padding-top: calc(var(--nav) + 32px);
+  padding-bottom: 72px;
+  scroll-margin-top: 0;
+  color: var(--p-inv-ink);
+  background: var(--p-inv-bg);
+}
+
+.contact .sectionWrap {
+  height: auto;
+}
+
+.contactTitle {
+  max-width: none;
+  font-size: clamp(3.25rem, 6.4vw, 6rem);
+  line-height: 1;
+}
+
+.contactGrid {
+  min-height: 0;
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.contactCopy {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.contactCopy p {
+  max-width: 43ch;
+  margin-top: 0;
+}
+
+@media (max-width: 1023px) {
+  .heroCopy {
+    width: 68%;
+    padding: 32px;
   }
-}
 
-@media (min-width: 1024px) {
-  .segment,
+  .heroCopy h1 {
+    font-size: clamp(3rem, 6vw, 4rem);
+  }
+
+  .work,
+  .services,
   .roster {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .segmentImage,
-  .rosterImage {
+    height: auto;
     min-height: 100svh;
   }
 
-  .segmentCopy,
+  .sectionTitle {
+    margin-bottom: 32px;
+  }
+
+  .workGrid,
+  .rosterGrid,
+  .contactGrid,
+  .serviceRow {
+    gap: 28px;
+  }
+
+  .workGrid {
+    row-gap: 0;
+  }
+
+  .workImage {
+    height: 260px;
+    flex: auto;
+    margin-top: auto;
+  }
+
+  .rosterImage {
+    min-height: 520px;
+  }
+
+  .serviceRows {
+    min-height: 620px;
+  }
+
+  .serviceRow p,
+  .workCopy,
+  .privateRoster p {
+    font-size: 16px;
+  }
+
+}
+
+@media (max-width: 639px) {
+  .heroFrame { flex-direction: column; align-items: stretch; }
+  .heroVisual { position: relative; flex: 1; min-height: 0; }
+  .heroCopy { flex-shrink: 0; }
+
+  .hero {
+    min-height: 0;
+    padding-top: calc(var(--nav) + 16px);
+    padding-bottom: 16px;
+  }
+
+  .heroCopy {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .heroCopy h1 {
+    max-width: 13ch;
+    font-size: clamp(2.2rem, 9.6vw, 3.25rem);
+  }
+
+  .heroCopy p {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .heroAction,
+  .contactAction {
+    margin-top: 20px;
+  }
+
+  .work,
+  .services,
+  .roster {
+    min-height: 100svh;
+    padding-top: calc(var(--nav) + 24px);
+    padding-bottom: 40px;
+  }
+
+  .sectionTitle {
+    font-size: 2.5rem;
+    margin-bottom: 32px;
+  }
+
+  .workGrid,
+  .rosterGrid,
+  .contactGrid,
+  .serviceRow {
+    grid-template-columns: 1fr;
+  }
+
+  .workGrid {
+    grid-template-rows: none;
+    gap: 48px;
+  }
+
+  .workArticle {
+    display: flex;
+    flex-direction: column;
+    grid-row: auto;
+  }
+
+  .workArticle h3 {
+    font-size: 1.6rem;
+  }
+
+  .workImage {
+    height: 250px;
+    min-height: 0;
+  }
+
+  .inlineList {
+    gap: 6px 16px;
+    font-size: 13px;
+  }
+
+  .serviceRows {
+    min-height: 0;
+  }
+
+  .serviceRow {
+    gap: 16px;
+    padding: 28px 0;
+  }
+
+  .serviceRow h3 {
+    font-size: 1.75rem;
+  }
+
+  .rosterImage {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .rosterCopy,
+  .rosterImage {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
   .rosterCopy {
-    min-height: 100svh;
-    padding-right: 3rem;
-    padding-left: 3rem;
+    gap: 40px;
   }
 
-  .imageForward {
-    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  .artistName {
+    font-size: 3.5rem;
   }
 
-  .imageReverse {
-    order: 2;
-    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+  .artistDescription {
+    margin-top: 16px;
+    font-size: 18px;
   }
 
-  .rosterImage {
-    clip-path: polygon(0 0, 96% 0, 86% 100%, 0 100%);
+  .contactTitle {
+    font-size: clamp(2.6rem, 10.9vw, 4rem);
+    letter-spacing: -0.04em;
+  }
+
+  .contactGrid {
+    min-height: 0;
+    gap: 40px;
+  }
+
+}
+
+@media (max-height: 700px) and (min-width: 640px) {
+  .heroCopy {
+    padding: 24px 32px;
+  }
+
+  .heroCopy h1 {
+    font-size: 2.75rem;
+    max-width: 14ch;
+  }
+
+  .heroCopy p {
+    margin-top: 16px;
+  }
+
+  .heroAction {
+    margin-top: 16px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .rosterImage img {
+    transition: none;
+  }
+
+  .rosterImage:hover img {
+    transform: none;
+  }
+}
+/* Shared heading scale keeps the artist and contact actions clear in the page hierarchy. */
+.sectionTitle, .contactTitle { font-size: clamp(32px, 3.4vw, 48px); }
+.artistName { font-size: clamp(28px, 2.5vw, 36px); }
+@media (min-width: 1024px) {
+  .work, .services, .roster, .contact { padding-bottom: 72px; }
+  .workGrid, .rosterGrid, .contactGrid, .serviceRow { column-gap: 24px; }
+}
+@media (max-width: 639px) { .hero { padding-bottom: 24px; } }

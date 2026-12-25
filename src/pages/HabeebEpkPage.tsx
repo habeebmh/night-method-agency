@@ -8,27 +8,26 @@ import { SoundSection } from '../components/habeeb/SoundSection'
 import { EpkHeader } from '../components/layout/EpkHeader'
 import { Footer } from '../components/layout/Footer'
 import styles from '../components/layout/Layout.module.css'
-import { useScrollReveals } from '../hooks/useScrollReveals'
 import { openHabeebPdf } from '../services/habeebPdf'
 
 export function HabeebEpkPage() {
-  useScrollReveals()
-
   const [isPdfLoading, setIsPdfLoading] = useState(false)
   const handleHabeebPdfClick = (event: MouseEvent<HTMLAnchorElement>) => {
     openHabeebPdf(event, setIsPdfLoading)
   }
 
   return (
-    <main className={styles.epkShell}>
+    <div className={styles.epkShell}>
       <EpkHeader isPdfLoading={isPdfLoading} onPdfClick={handleHabeebPdfClick} />
-      <HabeebHero />
-      <SnapshotSection />
-      <BioSection />
-      <SoundSection />
-      <PressSection />
-      <EpkContactSection isPdfLoading={isPdfLoading} onPdfClick={handleHabeebPdfClick} />
+      <main>
+        <HabeebHero />
+        <SnapshotSection />
+        <BioSection />
+        <SoundSection />
+        <PressSection />
+        <EpkContactSection isPdfLoading={isPdfLoading} onPdfClick={handleHabeebPdfClick} />
+      </main>
       <Footer left="Habeeb EPK" right="Night Method Agency" />
-    </main>
+    </div>
   )
 }

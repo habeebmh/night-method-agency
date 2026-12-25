@@ -1,28 +1,44 @@
-import { Suspense, type CSSProperties } from 'react'
-import { habeebSounds } from '../../data/habeeb'
+import { Suspense } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import { habeebLinks, habeebSounds } from '../../data/habeeb'
 import { AudienceStatsLoading, LiveAudienceStats } from './AudienceStats'
 import styles from './HabeebSections.module.css'
 
+const listeningPlatforms = new Set(['SoundCloud', 'Spotify', 'Apple Music', 'YouTube'])
+const musicLinks = [
+  ...habeebLinks.filter(link => listeningPlatforms.has(link.label)),
+  ...habeebLinks.filter(link => !listeningPlatforms.has(link.label)),
+]
+
 export function SoundSection() {
   return (
-    <section className={`${styles.darkSection} px-5 py-16 sm:px-8 lg:px-12`} data-reveal-root>
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div data-reveal>
-          <p className={`${styles.eyebrow} ${styles.red}`}>Sound</p>
-          <h2 className="mt-4 text-[clamp(2.2rem,6vw,4.7rem)] font-black uppercase leading-[.88] tracking-normal">
-            Bass pressure. Emotional release.
-          </h2>
-          <div className="mt-10 grid gap-3">
-            {habeebSounds.map((sound, index) => (
-              <div className="border border-[#f5f1e8]/16 p-5 text-sm font-bold uppercase leading-6 tracking-[0.12em] text-[#f5f1e8]/82" data-reveal style={{ '--reveal-delay': `${150 + index * 70}ms` } as CSSProperties} key={sound}>
-                {sound}
-              </div>
+    <section id="music" className={`${styles.section} ${styles.musicSection}`}>
+      <div className={`wrap ${styles.musicWrap}`}>
+        <h2 data-moment="word-highlight" className={styles.sectionTitle}>Music with feeling.</h2>
+        <div className={styles.musicLinks}>
+          <h3>Listen &amp; follow</h3>
+          <ul>
+            {musicLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noreferrer">
+                  <span>{link.label}</span>
+                  <ArrowUpRight aria-hidden="true" size={22} />
+                </a>
+              </li>
             ))}
+          </ul>
+        </div>
+        <div className={styles.musicContext}>
+          <ul className={styles.soundList}>
+            {habeebSounds.map((sound) => <li key={sound}>{sound}</li>)}
+          </ul>
+          <div className={styles.audience}>
+            <h3>Audience</h3>
+            <Suspense fallback={<AudienceStatsLoading />}>
+              <LiveAudienceStats />
+            </Suspense>
           </div>
         </div>
-        <Suspense fallback={<AudienceStatsLoading />}>
-          <LiveAudienceStats />
-        </Suspense>
       </div>
     </section>
   )
