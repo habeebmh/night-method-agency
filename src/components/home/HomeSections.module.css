@@ -39,9 +39,9 @@
 
 .labels { overflow: clip; display: grid; grid-template-columns: 50vw minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); padding-right: var(--gut); }
 .peak { position: relative; grid-area: 1 / 1 / 3 / 2; aspect-ratio: 4 / 5; overflow: clip; }
-.peak img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
+.peak img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .peak::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom left in oklch, oklch(from var(--night) l c h / .7), transparent 48%), linear-gradient(to top in oklch, var(--night), transparent 22%); }
-.labelsTitle { position: relative; grid-area: 1 / 1 / 2 / -1; z-index: 1; margin: clamp(48px, 7vw, 136px) 0 0 39vw; font-size: clamp(3.5rem, 10.6vw, 13rem); line-height: .9; letter-spacing: -.04em; }
+.labelsTitle { position: relative; grid-area: 1 / 1 / 2 / -1; z-index: 1; margin: clamp(32px, 4.5vw, 88px) 0 0 39vw; font-size: clamp(3.5rem, 10.6vw, 13rem); line-height: .9; letter-spacing: -.04em; }
 .labelsText { grid-area: 2 / 2; align-self: end; display: grid; gap: clamp(32px, 3.4vw, 64px); padding-block: 48px; }
 .labelsText > div { display: grid; gap: 12px; }
 .labelsText p { max-width: 42ch; text-wrap: balance; }
