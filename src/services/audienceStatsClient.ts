@@ -7,6 +7,7 @@ import {
 import { audienceStatsApiHref } from '../config'
 
 let audienceStatsPromise: Promise<CachedAudienceStats> | null = null
+let unrefreshedStats: CachedAudienceStats | null = null
 
 export function getAudienceStatsSnapshot(): CachedAudienceStats {
   const cached = readAudienceStatsCache()
@@ -16,7 +17,14 @@ export function getAudienceStatsSnapshot(): CachedAudienceStats {
   }
 
   if (!audienceStatsPromise) {
-    audienceStatsPromise = refreshAndCacheAudienceStats(fallbackAudienceStats)
+    audienceStatsPromise = refreshAndCacheAudienceStats(fallbackAudienceStats).catch(() => {
+      unrefreshedStats = { stats: fallbackAudienceStats, updatedAt: 0, expiresAt: Infinity }
+      return unrefreshedStats
+    })
+  }
+
+  if (unrefreshedStats) {
+    return unrefreshedStats
   }
 
   throw audienceStatsPromise
