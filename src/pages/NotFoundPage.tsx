@@ -1,24 +1,16 @@
-import { Link } from 'react-router-dom'
 import { SiteHeader } from '../components/layout/SiteHeader'
+import { BrandButton } from '../components/shared/BrandButton'
 import styles from '../components/layout/Layout.module.css'
 
 export function NotFoundPage() {
   return (
-    <main className={styles.siteShell}>
+    <div className={styles.siteShell}>
       <SiteHeader />
-      <section className="flex min-h-screen items-center px-5 pt-24 sm:px-8 lg:px-12">
-        <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#c7ff5c]">
-            404
-          </p>
-          <h1 className="mt-5 text-[clamp(2.8rem,10vw,6.5rem)] font-black uppercase leading-[.86] tracking-normal">
-            Page not found.
-          </h1>
-          <Link className="mt-8 inline-flex border border-[#f5f1e8]/30 bg-[#050504] px-5 py-4 text-sm font-black uppercase tracking-[0.14em] text-[#f5f1e8]" to="/">
-            Return home
-          </Link>
-        </div>
-      </section>
-    </main>
+      <main className={styles.notFound}>
+        <h1 id="main-content" tabIndex={-1}>Page not found.</h1>
+        <p>This address doesn’t lead to a page. Find the agency or explore Habeeb’s music.</p>
+        <BrandButton href="/">Return to the agency</BrandButton>
+      </main>
+    </div>
   )
 }

@@ -1,4 +1,4 @@
-export const audienceStatsCacheKey = 'habeeb-audience-stats-v2'
+export const audienceStatsCacheKey = 'habeeb-audience-stats-v3'
 export const audienceStatsCacheTtl = 24 * 60 * 60 * 1000
 export const audienceStatsTimeZone = 'America/Chicago'
 
@@ -159,6 +159,22 @@ async function fetchInstagramFollowers() {
 }
 
 async function fetchSoundCloudFollowers() {
+  // Prefer SoundCloud itself: third-party profile copies can contain stale counts.
+  const [profileHtml] = await fetchTextCandidates([{
+    url: 'https://soundcloud.com/habeeeeeeeeeeeeeeeb',
+    options: {
+      headers: { 'user-agent': 'Mozilla/5.0' },
+      signal: AbortSignal.timeout(10000),
+    },
+  }])
+  const profileFollowers = parseAudienceNumber(
+    profileHtml?.match(/soundcloud:follower_count" content="(\d+)"/)?.[1],
+  )
+
+  if (Number.isFinite(profileFollowers)) {
+    return profileFollowers
+  }
+
   const htmlCandidates = await fetchTextCandidates([
     proxyUrl('https://m.soundcloud.com/habeeeeeeeeeeeeeeeb'),
     jinaUrl('https://m.soundcloud.com/habeeeeeeeeeeeeeeeb'),
@@ -172,7 +188,6 @@ async function fetchSoundCloudFollowers() {
   return (
     parseAudienceNumber(html.match(/soundcloud:follower_count" content="(\d+)"/)?.[1]) ??
     parseAudienceNumber(html.match(/"name":"soundcloud:follower_count","content":"(\d+)"/)?.[1]) ??
-    parseBestAudienceNumber([...html.matchAll(/([\d,.]+[KkMm]?)\s+followers/gi)].map((match) => match[1])) ??
     null
   )
 }

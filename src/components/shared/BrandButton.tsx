@@ -8,7 +8,7 @@ type BrandButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 export function BrandButton({ children, className, ...props }: BrandButtonProps) {
   return (
-    <a className={clsx(styles.button, className)} {...props}>
+    <a className={clsx('btn', styles.button, className)} {...props}>
       {children}
     </a>
   )

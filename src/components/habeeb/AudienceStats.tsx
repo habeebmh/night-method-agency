@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
 import {
   audienceStatItems,
   fallbackAudienceStats,
@@ -12,6 +12,7 @@ import {
   refreshAndCacheAudienceStats,
 } from '../../services/audienceStatsClient'
 import { ApiSpinner } from '../shared/ApiSpinner'
+import styles from './HabeebSections.module.css'
 
 export function LiveAudienceStats() {
   const initialCache = getAudienceStatsSnapshot()
@@ -73,22 +74,18 @@ function AudienceStatsGrid({
   showSpinner?: boolean
 }) {
   return (
-    <div className="grid gap-px overflow-hidden border border-[#f5f1e8]/14 bg-[#f5f1e8]/14 sm:grid-cols-2" data-reveal style={{ '--reveal-delay': '120ms' } as CSSProperties}>
-      {audienceStatItems(stats).map((stat) => (
-        <article className="bg-[#0a0908] p-7" key={stat.label}>
-          <p className="text-[clamp(2.35rem,6vw,4.5rem)] font-black uppercase leading-none text-[#c7ff5c]">
-            {stat.value}
-          </p>
-          <p className="mt-3 text-xs font-black uppercase tracking-[0.18em] text-[#f5f1e8]/62">
-            {stat.label}
-          </p>
-        </article>
-      ))}
-      <div className="flex items-center gap-3 bg-[#0a0908] p-7 sm:col-span-2">
+    <div>
+      <dl className={styles.statsGrid}>
+        {audienceStatItems(stats).map((stat) => (
+          <div className={styles.stat} key={stat.label}>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className={styles.statsStatus} role="status">
         {showSpinner && <ApiSpinner />}
-        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#f5f1e8]/48">
-          {status}
-        </p>
+        <p>{status}</p>
       </div>
     </div>
   )

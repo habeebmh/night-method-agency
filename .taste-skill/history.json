@@ -1,0 +1,35 @@
+{
+  "palettes": [
+    "cobalt-on-sand",
+    "oxblood-grey"
+  ],
+  "types": [
+    "source-serif",
+    "onest"
+  ],
+  "dealt": [
+    "source-serif",
+    "host",
+    "work-sans",
+    "onest",
+    "instrument-serif",
+    "zilla"
+  ],
+  "moments": [
+    {
+      "id": "photo-chapters",
+      "at": "2026-11-14T15:25:52.123Z",
+      "seed": "f2f1314e"
+    },
+    {
+      "id": "word-highlight",
+      "at": "2026-12-05T17:26:26.375Z",
+      "seed": "c0e0e076"
+    },
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-05T17:26:26.375Z",
+      "seed": "c0e0e076"
+    }
+  ]
+}

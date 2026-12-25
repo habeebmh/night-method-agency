@@ -13,24 +13,18 @@ type EpkHeaderProps = {
 
 export function EpkHeader({ isPdfLoading, onPdfClick }: EpkHeaderProps) {
   return (
-    <header className={`${styles.header} ${styles.epkHeader}`}>
-      <nav className={styles.nav}>
+    <header className={`${styles.header} nav`}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <nav className={styles.nav} aria-label="Artist navigation">
         <Link className={styles.brand} to="/">
-          <span className={styles.brandMark}>
-            <RadioTower size={17} />
-          </span>
+          <span className={styles.brandMark}><RadioTower size={17} aria-hidden="true" /></span>
           Night Method
         </Link>
-        <BrandButton
-          className="border border-[#f5f1e8]/30 px-4 py-3 text-[11px] font-black uppercase tracking-[0.14em]"
-          href={habeebPdfHref}
-          onClick={onPdfClick}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {isPdfLoading ? <ApiSpinner /> : <Download className="shrink-0" size={16} />}
-          <span className="min-w-0">PDF</span>
-        </BrandButton>
+        <div className={styles.navAction}>
+          <BrandButton href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-label={isPdfLoading ? 'Preparing press kit PDF' : 'Download press kit PDF'} aria-busy={isPdfLoading}>
+            {isPdfLoading ? <ApiSpinner /> : <Download size={16} aria-hidden="true" />}<span>PDF</span>
+          </BrandButton>
+        </div>
       </nav>
     </header>
   )

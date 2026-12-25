@@ -1,46 +1,42 @@
-import type { CSSProperties } from 'react'
-import { Sparkles } from 'lucide-react'
-import { clsx } from 'clsx'
 import type { ImagePanel } from '../../data/home'
 import styles from './HomeSections.module.css'
 
 type ImageSegmentProps = {
-  panel: ImagePanel
-  number: number
-  reverse?: boolean
+  panels: readonly ImagePanel[]
 }
 
-export function ImageSegment({ panel, number, reverse = false }: ImageSegmentProps) {
+export function ImageSegment({ panels }: ImageSegmentProps) {
   return (
-    <section className={styles.segment} data-reveal-root>
-      <div className={clsx(styles.segmentImage, reverse ? styles.imageReverse : styles.imageForward)}>
-        <img className={styles.backgroundImage} data-image-motion src={panel.src} alt={panel.alt} />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,9,8,.82),rgba(10,9,8,.08)_54%,rgba(10,9,8,.45))]" />
-      </div>
-      <div className={styles.segmentCopy}>
-        <span className="absolute right-4 top-8 text-[9rem] font-black leading-none text-[#f5f1e8]/[0.035] sm:text-[13rem] lg:right-8 lg:top-12" data-drift-number>
-          0{number}
-        </span>
-        <div data-reveal style={{ '--reveal-delay': '80ms' } as CSSProperties}>
-          <p className={`${styles.eyebrow} ${styles.green}`}>{panel.eyebrow}</p>
-          <h2 className="mt-5 max-w-2xl text-[clamp(2.35rem,10.5vw,4.5rem)] font-black uppercase leading-[.94] tracking-normal sm:text-7xl">
-            {panel.title}
-          </h2>
-          <p className="mt-8 max-w-xl text-lg leading-8 text-[#f5f1e8]/74">
-            {panel.copy}
-          </p>
-        </div>
-        <div className="mt-14 flex flex-wrap gap-3">
-          {panel.meta.map((item, index) => (
-            <span
-              className="inline-flex items-center gap-2 border border-[#f5f1e8]/16 px-4 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#f5f1e8]/78"
-              data-reveal
-              style={{ '--reveal-delay': `${190 + index * 70}ms` } as CSSProperties}
-              key={item}
-            >
-              <Sparkles size={14} />
-              {item}
-            </span>
+    <section className={styles.work}>
+      <div className={`wrap ${styles.sectionWrap}`}>
+        <h2 data-moment="word-highlight" className={styles.sectionTitle}>Artist development and live strategy.</h2>
+        <div className={styles.workGrid}>
+          {panels.map((panel, index) => (
+            <article className={styles.workArticle} key={panel.title}>
+              <h3>{panel.title}</h3>
+              <p
+                className={styles.workCopy}
+                data-moment={index === 0 ? 'word-highlight' : undefined}
+              >
+                {panel.copy}
+              </p>
+              <ul className={styles.inlineList} aria-label={`${panel.eyebrow} services`}>
+                {panel.meta.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <div data-scroll-photo className={styles.workImage}>
+                <img
+                  src={panel.src}
+                  width={panel.width}
+                  height={panel.height}
+                  srcSet={`${panel.src.replace('.webp', '-800.webp')} 800w`}
+                  sizes="(max-width: 639px) calc(100vw - 48px), 45vw"
+                  alt={panel.alt}
+                  loading="lazy"
+                  data-source="client"
+                  data-subject="live performance"
+                />
+              </div>
+            </article>
           ))}
         </div>
       </div>
