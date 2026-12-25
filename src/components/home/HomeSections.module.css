@@ -28,24 +28,27 @@
 .statementText span + span { margin-top: .42em; }
 .statementText span:last-child { color: var(--signal); }
 
-.bookings { display: grid; grid-template-columns: var(--gut) minmax(0, 4fr) minmax(0, 10fr); overflow: clip; }
+.bookings { display: grid; grid-template-columns: var(--gut) minmax(0, 5fr) minmax(0, 8fr); overflow: clip; }
 .bookingsTitle { grid-area: 1 / 2 / 2 / -1; margin: clamp(40px, 4vw, 72px) 0 0 -.05em; font-size: 22vw; line-height: .86; letter-spacing: -.05em; }
-.room { grid-area: 2 / 3; position: relative; height: min(56vw, 100vh); margin-top: -1.2vw; overflow: clip; }
-.room img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 55%; }
-.bookingsText { grid-area: 2 / 2; position: sticky; top: var(--nav); align-self: start; display: grid; gap: 24px; padding: 32px clamp(24px, 3vw, 56px) clamp(40px, 4vw, 72px) 0; }
+.room { grid-area: 2 / 3; position: relative; min-height: min(42vw, 74vh); margin-top: 2.8vw; overflow: clip; }
+.room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 55%; }
+.bookingsText { grid-area: 2 / 2; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(24px, 4vw, 80px) clamp(16px, 2.2vw, 48px) clamp(20px, 1.6vw, 40px) 0; }
+.bookingsLead { font-size: clamp(1.75rem, 6.15vw, 9rem); font-weight: 635; line-height: .98; text-wrap: wrap; letter-spacing: -.03em; }
 
-.labels { overflow: clip; display: grid; grid-template-columns: 50vw minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); padding: clamp(96px, 11vw, 200px) var(--gut) clamp(64px, 7vw, 128px) 0; }
+.bookingsText p:last-child, .labelsText p { font-size: clamp(1.125rem, 1.7vw, 2.25rem); line-height: 1.4; text-wrap: balance; }
+
+.labels { overflow: clip; display: grid; grid-template-columns: 50vw minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); padding-right: var(--gut); }
 .peak { position: relative; grid-area: 1 / 1 / 3 / 2; aspect-ratio: 4 / 5; overflow: clip; }
 .peak img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
-.peak::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom left in oklch, oklch(from var(--night) l c h / .7), transparent 48%); }
-.labelsTitle { position: relative; grid-area: 1 / 1 / 2 / -1; z-index: 1; margin: clamp(32px, 4vw, 72px) 0 0 39vw; font-size: clamp(3.5rem, 10.6vw, 13rem); line-height: .9; letter-spacing: -.04em; }
+.peak::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom left in oklch, oklch(from var(--night) l c h / .7), transparent 48%), linear-gradient(to top in oklch, var(--night), transparent 22%); }
+.labelsTitle { position: relative; grid-area: 1 / 1 / 2 / -1; z-index: 1; margin: clamp(48px, 7vw, 136px) 0 0 39vw; font-size: clamp(3.5rem, 10.6vw, 13rem); line-height: .9; letter-spacing: -.04em; }
 .labelsText { grid-area: 2 / 2; align-self: end; display: grid; gap: clamp(32px, 3.4vw, 64px); padding-block: 48px; }
 .labelsText > div { display: grid; gap: 12px; }
 .labelsText p { max-width: 42ch; text-wrap: balance; }
 
 .contact { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 3vw, 48px); min-height: 100vh; min-height: 100dvh; padding: 40vh var(--gut) clamp(48px, 5vw, 88px); }
 .decks { position: absolute; inset: 0; z-index: -1; overflow: clip; }
-.decks img { position: absolute; top: 0; left: -20vw; width: 150vw; max-width: none; height: auto; margin-top: -54vw; }
+.decks img { position: absolute; top: 0; left: 0; width: 108vw; max-width: none; height: auto; margin-top: -36vw; }
 .decks::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top in oklch, var(--night) 30%, transparent 75%), linear-gradient(to bottom in oklch, var(--night), transparent 22%); }
 .contactTitle { margin-left: -.025em; font-size: clamp(4rem, 15.5vw, 20rem); line-height: .86; letter-spacing: -.045em; }
 .email { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; font-size: clamp(1rem, 4.6vw, 5.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -.024em; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .16em; }
@@ -66,17 +69,19 @@
 
   .bookings { grid-template-columns: minmax(0, 1fr); }
   .bookingsTitle { grid-area: auto; margin-inline: calc(var(--gut) - .04em) 0; font-size: 22vw; }
-  .room { grid-area: auto; height: 116vw; margin: -1vw 0 0 var(--gut); }
+  .room { grid-area: auto; min-height: 116vw; margin: 2.4vw 0 0 var(--gut); }
   .room img { object-position: 47% 50%; }
-  .bookingsText { grid-area: auto; position: static; padding: 32px var(--gut) 72px; }
+  .bookingsText { grid-area: auto; padding: 32px var(--gut) 64px; }
 
-  .labels { display: block; padding: 72px 0 0; }
+  .bookingsLead { font-size: 9vw; }
+
+  .labels { display: block; padding: 0; }
   .peak { margin-right: var(--gut); }
   .labelsTitle { margin: -.52em var(--gut) 0; font-size: 18vw; }
   .labelsText { padding: 40px var(--gut) 24px; }
 
   .contact { padding-top: 72vw; min-height: 0; }
-  .decks img { width: 300vw; left: -120vw; margin-top: -112vw; }
+  .decks img { width: 260vw; left: -100vw; margin-top: -94vw; }
   .decks::after { background: linear-gradient(to top in oklch, var(--night) 42%, transparent 72%), linear-gradient(to bottom in oklch, var(--night), transparent 22%); }
   .email { font-size: 5.7vw; }
 }
@@ -93,8 +98,6 @@
   .peak { clip-path: inset(0); }
   .peak[data-arrive='waiting'] { clip-path: inset(0 45% 0 0); }
 
-  .email { transition: text-decoration-color 200ms; }
-
   @supports (animation-timeline: view()) {
     .statement { view-timeline: --booth; }
     .booth { position: sticky; top: var(--nav); height: calc(100vh - var(--nav)); height: calc(100dvh - var(--nav)); animation: open linear both; animation-timeline: --booth; animation-range: entry 0% entry 95%; }
@@ -102,7 +105,7 @@
     .booth::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg in oklch, var(--night) 48%, oklch(from var(--night) l c h / .45)); opacity: .84; animation: dim linear both; animation-timeline: --booth; animation-range: contain 0% contain 28%; }
     .statementText { margin-top: -26vh; font-size: clamp(2.75rem, 8.6vw, 11rem); }
     .statementText span + span { margin-top: .7em; }
-    .room { animation: climb linear both; animation-timeline: view(); }
+    .room { animation: climb linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
     .room img, .peak img { animation: drift linear both; animation-timeline: view(); }
     .labelsTitle { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
   }
@@ -113,5 +116,5 @@
 @keyframes push { from { transform: scale(1.02); } to { transform: scale(1.22); } }
 @keyframes dim { from { opacity: 0; } }
 @keyframes drift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
-@keyframes climb { from { transform: translateY(5vw); } to { transform: none; } }
+@keyframes climb { from { transform: translateY(2.5vw); } to { transform: none; } }
 @keyframes slide { from { transform: translateX(9vw); } to { transform: none; } }
