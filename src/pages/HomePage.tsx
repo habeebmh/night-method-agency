@@ -1,8 +1,10 @@
 import { domain } from '../config'
-import { imagePanels } from '../data/home'
+import { BriefSection } from '../components/home/BriefSection'
 import { ContactSection } from '../components/home/ContactSection'
 import { HomeHero } from '../components/home/HomeHero'
 import { ImageSegment } from '../components/home/ImageSegment'
+import { PressKitSection } from '../components/home/PressKitSection'
+import { PrivateWorkSection } from '../components/home/PrivateWorkSection'
 import { RosterSection } from '../components/home/RosterSection'
 import { ServicesSection } from '../components/home/ServicesSection'
 import { Footer } from '../components/layout/Footer'
@@ -15,9 +17,12 @@ export function HomePage() {
       <SiteHeader />
       <main>
         <HomeHero />
-        <ImageSegment panels={imagePanels.slice(1, 2)} />
-        <ServicesSection />
         <RosterSection />
+        <PressKitSection />
+        <ImageSegment />
+        <ServicesSection />
+        <PrivateWorkSection />
+        <BriefSection />
         <ContactSection />
       </main>
       <Footer left="Night Method Agency" right={domain} />

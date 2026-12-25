@@ -40,6 +40,7 @@ h1, h2, h3, .title-xl, .title-l, .title-m { font-weight: 635; letter-spacing: -0
 p { text-wrap: pretty; }
 ::selection { background: var(--ink); color: var(--night); }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+.on-paper :focus-visible { outline-color: var(--ink-paper); }
 .wrap { width: calc(100% - 2 * var(--gut)); margin-inline: auto; }
 .on-paper { --muted: var(--muted-paper); --line: var(--line-paper); background: var(--paper); color: var(--ink-paper); }
 .title-xl { font-size: clamp(3.25rem, 9vw, 8rem); }
