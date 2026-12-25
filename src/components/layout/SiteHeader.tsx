@@ -3,9 +3,8 @@ import { MobileMenu } from './MobileMenu'
 import styles from './Layout.module.css'
 
 const links = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Artists', href: '/#roster' },
-  { label: 'Habeeb', href: '/habeeb' },
+  { label: 'Bookings', href: '/#bookings' },
+  { label: 'Labels and press', href: '/#labels' },
   { label: 'Contact', href: '/#contact' },
 ]
 

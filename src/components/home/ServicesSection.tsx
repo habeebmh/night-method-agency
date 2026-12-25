@@ -3,9 +3,9 @@ import styles from './HomeSections.module.css'
 
 export function ServicesSection() {
   return (
-    <section id="services" className={`on-paper ${styles.services}`}>
+    <section id="labels" className={styles.services}>
       <div className={`wrap ${styles.servicesGrid}`}>
-        <h2 className={`title-l ${styles.servicesTitle}`}>The work behind the artist.</h2>
+        <h2 className={`title-l ${styles.servicesTitle}`}>Labels and press.</h2>
         {services.map((service) => (
           <article className={styles.service} key={service.label}>
             <h3 className="title-m">{service.label}</h3>

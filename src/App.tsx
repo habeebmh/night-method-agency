@@ -9,10 +9,10 @@ function App() {
   useEffect(() => {
     const isEpk = pathname === '/habeeb'
     const isNotFound = !isEpk && pathname !== '/'
-    const title = isEpk ? 'Habeeb: electronic artist & DJ | Night Method' : isNotFound ? 'Page not found | Night Method' : 'Night Method: artist management for independent artists'
+    const title = isEpk ? 'Habeeb: electronic artist & DJ | Night Method' : isNotFound ? 'Page not found | Night Method' : 'Night Method: artist management and bookings'
     const description = isEpk
       ? 'Habeeb is an independent electronic artist and DJ from Dallas, Texas. Music, biography, audience, press and booking contacts.'
-      : 'Night Method is an artist management office supporting independent artists and producers with development, release campaigns and live strategy.'
+      : 'Night Method is an artist management office. Bookings, label inquiries and press.'
     document.title = title
     document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', title)

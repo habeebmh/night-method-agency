@@ -17,11 +17,10 @@ export function HomeHero() {
         />
       </div>
       <div className={styles.heroCopy}>
-        <h1 id="main-content" tabIndex={-1} className="title-xl">Artist management.</h1>
+        <h1 id="main-content" tabIndex={-1} className="title-xl">Artist management and bookings.</h1>
         <p className="lede">
-          Management and strategy for independent artists, producers, and culture projects.
-          Release plans, tours, and partnerships. Home to Habeeb, an electronic artist
-          and DJ from Dallas, Texas.
+          Night Method is an artist management office. Bookings, label inquiries and press come
+          through here.
         </p>
         <BrandButton href={`mailto:${email}`}>Email Night Method</BrandButton>
       </div>

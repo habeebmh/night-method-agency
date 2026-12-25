@@ -87,3 +87,14 @@ The EPK header keeps "Night Method" top left and adds a "Book Habeeb" button bes
 ## Left to the builder
 
 Exact spacing, grid proportions, crops and `object-position` per photo, and how the photo grid on the EPK is arranged.
+
+## Homepage revision (2026-12-25)
+
+The homepage now has four sections, in this order:
+
+1. Opening. "Artist management and bookings." with one button, "Email Night Method".
+2. Bookings. What to send for a club night or festival. Type only, no photo.
+3. Labels and press. Two rows: releases and press.
+4. Contact. The email address for bookings, press and label inquiries.
+
+The reason: readers are labels and bookers, and the owner wants no artist named or shown on the homepage.
