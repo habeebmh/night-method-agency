@@ -1,31 +1,27 @@
-import { ArrowUpRight } from 'lucide-react'
 import { BrandButton } from '../shared/BrandButton'
 import styles from './HabeebSections.module.css'
 
 export function HabeebHero() {
   return (
-    <section className={`hero ${styles.hero}`} data-enter>
-      <div className={`wrap ${styles.heroFrame}`}>
-        <div className={styles.heroVisual}>
-          <img
-            className={styles.heroImage}
-            src="/images/habeeb-live-retouched.webp"
-            alt="Habeeb at the decks, wearing his Dallas jersey"
-            fetchPriority="high"
-            width={1536}
-            height={1024}
-          />
+    <section className={styles.hero}>
+      <div className={styles.heroPhoto}>
+        <img
+          src="/images/habeeb-live-retouched.webp"
+          srcSet="/images/habeeb-live-retouched-800.webp 800w, /images/habeeb-live-retouched.webp 1536w"
+          sizes="max(100vw, 150vh)"
+          alt="Habeeb at the decks, wearing his Dallas jersey"
+          fetchPriority="high"
+          width={1536}
+          height={1024}
+        />
+      </div>
+      <div className={styles.heroCopy}>
+        <h1 className="title-xl" id="main-content" tabIndex={-1}>Habeeb</h1>
+        <div className={styles.heroFacts}>
+          <p className="lede">Electronic artist &amp; DJ · Dallas, Texas</p>
+          <p>Tech House / UK Speed Garage / Bassline</p>
         </div>
-        <div className={styles.heroDetails}>
-          <div className={styles.heroIdentity}>
-            <h1 className={styles.heroTitle} id="main-content" tabIndex={-1}>Habeeb</h1>
-            <p className={styles.heroLocation}>Electronic artist &amp; DJ · Dallas, Texas</p>
-            <p className={styles.heroGenres}>Tech House / UK Speed Garage / Bassline</p>
-          </div>
-          <BrandButton href="#contact">
-            Book Habeeb <ArrowUpRight aria-hidden="true" size={19} />
-          </BrandButton>
-        </div>
+        <BrandButton href="#contact">Book Habeeb</BrandButton>
       </div>
     </section>
   )

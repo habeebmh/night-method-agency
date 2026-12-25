@@ -24,9 +24,12 @@
   .navAction { gap: 8px; }
   .navAction :global(.btn) { width: auto; padding: 10px 12px; min-height: 44px; font-size: 14px; }
 }
+@media (max-width: 399px) {
+  .navAction :global(.btn) { padding-inline: 8px; white-space: nowrap; }
+}
 @media (max-width: 359px) {
   .nav { gap: 8px; }
   .brand { font-size: 16px; }
-  .navAction :global(.btn) { padding-inline: 8px; gap: 6px; }
+  .navAction :global(.btn) { gap: 6px; }
   .navAction { gap: 4px; }
 }

@@ -18,7 +18,8 @@ export function EpkHeader({ isPdfLoading, onPdfClick }: EpkHeaderProps) {
       <nav className={styles.nav} aria-label="Artist navigation">
         <Link className={styles.brand} to="/">Night Method</Link>
         <div className={styles.navAction}>
-          <BrandButton href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-label={isPdfLoading ? 'Preparing press kit PDF' : 'Download press kit PDF'} aria-busy={isPdfLoading}>
+          <BrandButton href="#contact">Book Habeeb</BrandButton>
+          <BrandButton variant="secondary" href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-label={isPdfLoading ? 'Preparing press kit PDF' : 'Download press kit PDF'} aria-busy={isPdfLoading}>
             {isPdfLoading ? <ApiSpinner /> : <Download size={16} aria-hidden="true" />}<span>PDF</span>
           </BrandButton>
         </div>

@@ -1,7 +1,9 @@
 import { useState, type MouseEvent } from 'react'
+import { AudienceSection } from '../components/habeeb/AudienceSection'
 import { BioSection } from '../components/habeeb/BioSection'
 import { EpkContactSection } from '../components/habeeb/EpkContactSection'
 import { HabeebHero } from '../components/habeeb/HabeebHero'
+import { PhotosSection } from '../components/habeeb/PhotosSection'
 import { PressSection } from '../components/habeeb/PressSection'
 import { SnapshotSection } from '../components/habeeb/SnapshotSection'
 import { SoundSection } from '../components/habeeb/SoundSection'
@@ -24,7 +26,9 @@ export function HabeebEpkPage() {
         <SnapshotSection />
         <BioSection />
         <SoundSection />
+        <AudienceSection />
         <PressSection />
+        <PhotosSection />
         <EpkContactSection isPdfLoading={isPdfLoading} onPdfClick={handleHabeebPdfClick} />
       </main>
       <Footer left="Habeeb EPK" right="Night Method Agency" />

@@ -15,13 +15,6 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --font: 'Familjen Grotesk Variable', system-ui, sans-serif;
 
-  --p-bg: var(--night); --p-surface: var(--night-raised); --p-ink: var(--ink); --p-muted: var(--muted);
-  --p-accent: var(--ink); --p-action: var(--signal); --p-action-ink: var(--night);
-  --p-inv-bg: var(--night-raised); --p-inv-ink: var(--ink);
-  --bg: var(--night); --accent: var(--ink); --action: var(--signal); --action-ink: var(--night);
-  --font-display: var(--font); --font-text: var(--font); --display-tracking: -0.024em;
-  --r-btn: .16em; --btn-h: 48px;
-
   color-scheme: dark;
   color: var(--ink); background: var(--night); font-family: var(--font); font-weight: 400;
   font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
