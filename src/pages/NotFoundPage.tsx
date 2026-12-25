@@ -10,7 +10,7 @@ export function NotFoundPage() {
       <SiteHeader />
       <main className={styles.notFound}>
         <h1 className="title-xl" id="main-content" tabIndex={-1}>Page not found.</h1>
-        <p>This address doesn’t lead to a page. Find the agency or explore Habeeb’s music.</p>
+        <p>This address doesn’t lead to a page. Find the agency.</p>
         <BrandButton href="/">Return to the agency</BrandButton>
       </main>
       <Footer left="Night Method Agency" right={domain} />

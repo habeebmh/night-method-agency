@@ -18,7 +18,7 @@ export function getAudienceStatsSnapshot(): CachedAudienceStats {
 
   if (!audienceStatsPromise) {
     audienceStatsPromise = refreshAndCacheAudienceStats(fallbackAudienceStats).catch(() => {
-      unrefreshedStats = { stats: fallbackAudienceStats, updatedAt: 0, expiresAt: Infinity }
+      unrefreshedStats = { stats: fallbackAudienceStats, updatedAt: 0, expiresAt: 0 }
       return unrefreshedStats
     })
   }
