@@ -14,7 +14,10 @@ export function MobileMenu({ links }: MobileMenuProps) {
         menu.current.querySelector('summary')?.focus()
       }
     }}>
-      <summary>Menu</summary>
+      <summary>
+        <span className={styles.whenClosed}>Menu</span>
+        <span className={styles.whenOpen}>Close</span>
+      </summary>
       <div className={styles.mobileLinks}>
         {links.map(({ label, href }) => (
           <a key={href} href={href} onClick={() => { if (menu.current) menu.current.open = false }}>{label}</a>

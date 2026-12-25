@@ -7,25 +7,6 @@ import { NotFoundPage } from './pages/NotFoundPage'
 function App() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const main = document.querySelector('main')
-    if (!main) return
-    let disposed = false
-    let unmount: (() => void) | undefined
-    Object.assign(window, { __momentsManual: true })
-    const motionPath = '/assets/taste/motion/motion.js'
-    const momentsPath = '/assets/taste/moments/moments.js'
-    void Promise.all([import(/* @vite-ignore */ motionPath), import(/* @vite-ignore */ momentsPath)])
-      .then(async ([motion, moments]) => {
-        if (disposed) return
-        motion.refresh()
-        unmount = () => moments.unmountAll(main)
-        await moments.mountAll(main)
-        if (disposed) unmount()
-      })
-      .catch(() => { /* The page remains readable if optional motion cannot load. */ })
-    return () => { disposed = true; unmount?.() }
-  }, [pathname])
-  useEffect(() => {
     const isEpk = pathname === '/habeeb'
     const title = isEpk ? 'Habeeb: electronic artist & DJ | Night Method' : 'Night Method: artist management for independent artists'
     const description = isEpk
