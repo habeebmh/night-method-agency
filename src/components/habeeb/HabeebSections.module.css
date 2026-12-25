@@ -116,6 +116,6 @@
   .roomPhoto { grid-column: 1 / -1; }
 
   .booking { grid-template-columns: 1fr; min-height: 0; }
-  .bookingCopy { gap: 40px; padding: 0 var(--gut) 56px; }
+  .bookingCopy { gap: 40px; padding: 32px var(--gut) 56px; }
   .bookingPhoto img { position: static; height: auto; aspect-ratio: 4 / 5; }
 }
