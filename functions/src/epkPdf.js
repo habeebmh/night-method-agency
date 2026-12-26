@@ -52,7 +52,7 @@ const sounds = [
 
 const leadQuote = {
   publication: 'Conversations About Her',
-  lines: ['“Dallas-based producer Habeeb captures', 'the feeling of a perfect summer night.”'],
+  lines: ['“Dallas-based', 'producer Habeeb', 'captures the feeling', 'of a perfect', 'summer night.”'],
   href: 'https://conversationsabouther.net/habeeb-captures-endless-summer-longing-on-euphoric-new-single-stick-together/',
 }
 
@@ -83,12 +83,12 @@ const pressQuotes = [
 
 const mediaPhotosHref = 'https://www.dropbox.com/scl/fo/w9zi2bpj6bmju437i6o9f/ABbZlK82duliRSiwDjpLbpU?rlkey=1xtwl2anlcdf1xr5rtsztf0nd&dl=0'
 
-const night = [10, 10, 19]
 const paper = [241, 239, 230]
-const sky = [223, 230, 248]
-const lightInk = [244, 242, 234]
-const darkInk = [17, 16, 26]
+const white = [255, 255, 255]
+const ink = [17, 16, 26]
 const yellow = [246, 215, 50]
+const navy = [16, 18, 51]
+const sky = [223, 230, 248]
 
 export function generateHabeebPdf(cache) {
   const pdf = new jsPDF({
@@ -100,11 +100,9 @@ export function generateHabeebPdf(cache) {
 
   drawCoverPage(pdf)
   pdf.addPage('letter', 'portrait')
+  drawArtistPage(pdf)
+  pdf.addPage('letter', 'portrait')
   drawLivePage(pdf)
-  pdf.addPage('letter', 'portrait')
-  drawBioPage(pdf)
-  pdf.addPage('letter', 'portrait')
-  drawMusicPage(pdf)
   pdf.addPage('letter', 'portrait')
   drawPressPage(pdf)
   pdf.addPage('letter', 'portrait')
@@ -119,112 +117,120 @@ function readImageData(filename) {
 }
 
 function drawCoverPage(pdf) {
-  const photo = { x: -89, y: 133, scale: 760 / 1536 }
-  drawGround(pdf, sky)
-  drawPhoto(pdf, 'live.jpg', 0, photo.y, 612, 507, photo.x)
-  drawFade(pdf, sky, photo.y + 90, photo.y + 6, 1)
-  drawPng(pdf, 'logo.png', 36, 62, 540)
-  drawPng(pdf, 'live-head.png', photo.x + 440 * photo.scale, photo.y + 170 * photo.scale, 640 * photo.scale)
-  pdf.setFillColor(...night)
-  pdf.rect(0, 640, 612, 152, 'F')
-  pdf.setTextColor(...darkInk)
+  drawPaper(pdf)
   setBody(pdf, 11)
   pdf.text('Night Method', 45, 42)
   pdf.text('Artist representation', 567, 42, { align: 'right' })
-  pdf.setTextColor(...lightInk)
-  drawParagraph(pdf, 'Independent electronic artist and DJ from Dallas, Texas building emotional club records across Tech House, UK Speed Garage, Bassline, and melodic dance music.', 45, 674, 505, 15)
+  drawFramedPhoto(pdf, 'live.jpg', 190, 222, 370, 374)
+  drawPng(pdf, 'logo.png', 32, 60, 500)
+
+  let y = 338
+  for (const highlight of highlights) y = drawParagraph(pdf, highlight, 45, y, 125, 11.5) + 3
+  drawHeading(pdf, ['Listen & follow'], 45, 468, 15)
+  links.forEach((link, index) => drawLink(pdf, link.label, link.href, 45, 492 + index * 21, 11.5))
+  drawParagraph(pdf, 'Independent electronic artist and DJ from Dallas, Texas building emotional club records across Tech House, UK Speed Garage, Bassline, and melodic dance music.', 45, 654, 510, 17)
   drawFooter(pdf, 'Electronic press kit', 'Night Method Agency')
 }
 
-function drawLivePage(pdf) {
-  drawGround(pdf, night)
-  drawPhoto(pdf, 'booth.jpg', 0, 0, 612, 500)
-  drawFade(pdf, night, 380, 490, 1)
-  pdf.setTextColor(...lightInk)
-  drawHeading(pdf, ['Club music.', 'Human connection.'], 45, 560, 54)
-  drawParagraph(pdf, 'Independent electronic artist and DJ blending underground club culture with emotional storytelling.', 45, 656, 235, 12)
-  setBody(pdf, 12)
-  pdf.text(highlights, 330, 656, { lineHeightFactor: 1.45 })
+function drawArtistPage(pdf) {
+  drawPaper(pdf)
+  drawHeading(pdf, ['An independent', 'sound.'], 45, 86, 41)
+  drawParagraph(pdf, bio.join('\n\n'), 45, 168, 294, 13.5)
+  drawFramedPhoto(pdf, 'portrait.jpg', 372, 56, 188, 314)
+  drawFramedPhoto(pdf, 'booth.jpg', 45, 418, 262, 304)
+  drawHeading(pdf, ['Music with', 'feeling.'], 345, 450, 41)
+  let y = 538
+  for (const sound of sounds) y = drawParagraph(pdf, sound, 345, y, 215, 14) + 12
   drawFooter(pdf, 'Habeeb EPK', '2')
 }
 
-function drawBioPage(pdf) {
-  drawGround(pdf, paper)
-  drawPhoto(pdf, 'portrait.jpg', 306, 0, 306, 792)
-  pdf.setTextColor(...darkInk)
-  drawHeading(pdf, ['An', 'independent', 'sound.'], 45, 92, 42)
-  drawParagraph(pdf, bio.join('\n\n'), 45, 400, 228, 13)
-  drawFooter(pdf, 'Habeeb EPK', '3', 273)
-}
-
-function drawMusicPage(pdf) {
-  drawGround(pdf, night)
-  drawPhoto(pdf, 'stage.jpg', 0, 296, 612, 496)
-  drawFade(pdf, night, 410, 300, 1)
-  drawFade(pdf, night, 480, 610, 0.9)
-  pdf.setTextColor(...lightInk)
-  drawHeading(pdf, ['Music with', 'feeling.'], 45, 96, 68)
-  let y = 204
-  for (const sound of sounds) y = drawParagraph(pdf, sound, 45, y, 330, 15) + 8
-
-  drawHeading(pdf, ['Listen & follow'], 45, 612, 22)
-  links.forEach((link, index) => {
-    drawLink(pdf, link.label, link.href, 45 + (index % 3) * 180, 656 + Math.floor(index / 3) * 40, 18)
-  })
-  drawFooter(pdf, 'Habeeb EPK', '4')
+function drawLivePage(pdf) {
+  drawPaper(pdf)
+  drawHeading(pdf, ['Club music.', 'Human connection.'], 45, 96, 58)
+  drawFramedPhoto(pdf, 'city.jpg', 45, 186, 514, 322)
+  drawFramedPhoto(pdf, 'stage.jpg', 300, 548, 259, 174)
+  drawParagraph(pdf, 'Independent electronic artist and DJ blending underground club culture with emotional storytelling.', 45, 564, 225, 14)
+  drawLink(pdf, 'Media Photos', mediaPhotosHref, 45, 716, 14)
+  drawFooter(pdf, 'Habeeb EPK', '3')
 }
 
 function drawPressPage(pdf) {
-  drawGround(pdf, night)
-  pdf.setTextColor(...lightInk)
-  drawHeading(pdf, ['In the press.'], 45, 92, 54)
-  drawPhoto(pdf, 'street-portrait.jpg', 0, 124, 612, 360)
-  drawFade(pdf, night, 270, 484, 0.92)
-  drawHeading(pdf, leadQuote.lines, 45, 418, 26)
-  drawLink(pdf, leadQuote.publication, leadQuote.href, 45, 470, 12)
-
-  pressQuotes.forEach((item, index) => {
-    const x = 45 + (index % 2) * 273
-    let y = drawParagraph(pdf, `“${item.quote}”`, x, index < 2 ? 522 : 618, 249, 11.5)
-    if (item.translation) y = drawParagraph(pdf, `English: ${item.translation}`, x, y + 1, 249, 9)
-    drawLink(pdf, item.publication, item.href, x, y + 5, 11)
-  })
-  drawFooter(pdf, 'Habeeb EPK', '5')
+  drawPaper(pdf)
+  drawHeading(pdf, ['In the press.'], 45, 92, 58)
+  drawBlock(pdf, 45, 124, 304, 214, yellow)
+  drawHeading(pdf, leadQuote.lines, 63, 162, 29)
+  drawLink(pdf, leadQuote.publication, leadQuote.href, 63, 318, 12)
+  drawFramedPhoto(pdf, 'street-portrait.jpg', 377, 124, 182, 214)
+  drawQuote(pdf, pressQuotes[0], 45, 370, 270, 112, white, 14)
+  drawQuote(pdf, pressQuotes[1], 343, 370, 216, 106, white, 14)
+  drawQuote(pdf, pressQuotes[2], 45, 518, 232, 204, white, 13)
+  drawQuote(pdf, pressQuotes[3], 305, 508, 254, 214, navy, 13)
+  drawFooter(pdf, 'Habeeb EPK', '4')
 }
 
 function drawAudiencePage(pdf, cache) {
-  drawGround(pdf, paper)
+  drawPaper(pdf)
   pdf.setFillColor(...yellow)
-  pdf.rect(0, 400, 612, 392, 'F')
-  pdf.setTextColor(...darkInk)
-  drawHeading(pdf, ['Audience'], 45, 82, 36)
+  pdf.rect(0, 420, 612, 372, 'F')
+  drawHeading(pdf, ['Audience'], 45, 82, 44)
   const [lead, ...others] = audienceStatItems(cache.stats)
+  drawBlock(pdf, 45, 108, 514, 178, white)
   pdf.setFont('helvetica', 'bold')
   pdf.setFontSize(100)
-  drawHeading(pdf, [lead.value], 41, 220, Math.min(156, 100 * 520 / pdf.getTextWidth(lead.value)))
-  setBody(pdf, 15)
-  pdf.text(lead.label, 45, 268)
+  drawHeading(pdf, [lead.value], 59, 232, Math.min(148, 100 * 480 / pdf.getTextWidth(lead.value)))
+  setBody(pdf, 14)
+  pdf.text(lead.label, 63, 272)
+  drawBlock(pdf, 45, 312, 514, 66, white)
   others.forEach((stat, index) => {
-    const x = 45 + index * 180
-    drawHeading(pdf, [stat.value], x, 322, 32)
-    setBody(pdf, 11)
-    pdf.text(stat.label, x, 340)
+    const x = 45 + index * 514 / 3
+    if (index > 0) pdf.line(x, 312, x, 378)
+    drawHeading(pdf, [stat.value], x + 18, 346, 28)
+    setBody(pdf, 10.5)
+    pdf.text(stat.label, x + 18, 364)
   })
   setBody(pdf, 9)
-  pdf.text(`Public profile data refreshed ${formatAudienceTimestamp(cache.updatedAt)}.`, 45, 372)
+  pdf.text(`Public profile data refreshed ${formatAudienceTimestamp(cache.updatedAt)}.`, 45, 407)
 
-  drawPng(pdf, 'headphones.png', 312, 299, 330)
-  drawHeading(pdf, ['Book', 'Habeeb.'], 41, 482, 84)
+  drawHeading(pdf, ['Book', 'Habeeb.'], 45, 490, 68)
+  drawBlock(pdf, 45, 582, 296, 134, white)
   const contact = 'This EPK was prepared by Night Method Agency for Habeeb. For routing, press materials, performance context, or direct artist inquiries, contact'
-  const y = drawParagraph(pdf, contact, 45, 606, 280, 11.5)
-  drawLink(pdf, 'bookings@nightmethodagency.com', 'mailto:bookings@nightmethodagency.com', 45, y + 8, 15)
-  drawLink(pdf, 'Media Photos', mediaPhotosHref, 45, y + 38, 12)
-  drawFooter(pdf, 'Night Method Agency', '6', 325)
+  const y = drawParagraph(pdf, contact, 61, 607, 262, 11.5)
+  drawLink(pdf, 'bookings@nightmethodagency.com', 'mailto:bookings@nightmethodagency.com', 61, y + 10, 15.5)
+  drawBlock(pdf, 380, 500, 179, 216, sky)
+  drawPng(pdf, 'headphones.png', 367, 425.5, 194)
+  pdf.lines([[0, 216], [179, 0], [0, -216]], 380, 500)
+  drawPng(pdf, 'logo.png', 432, 672, 146)
+  drawFooter(pdf, 'Night Method Agency', '5')
 }
 
-function drawGround(pdf, color) {
-  pdf.setFillColor(...color)
+function drawPaper(pdf) {
+  pdf.setFillColor(...paper)
   pdf.rect(0, 0, 612, 792, 'F')
+  pdf.setTextColor(...ink)
+}
+
+function drawBlock(pdf, x, y, width, height, color) {
+  pdf.setFillColor(...ink)
+  pdf.rect(x + 8, y + 8, width, height, 'F')
+  pdf.setFillColor(...color)
+  pdf.setDrawColor(...ink)
+  pdf.setLineWidth(3)
+  pdf.rect(x, y, width, height, 'FD')
+}
+
+function drawFramedPhoto(pdf, filename, x, y, width, height) {
+  drawBlock(pdf, x, y, width, height, ink)
+  drawPhoto(pdf, filename, x, y, width, height)
+  pdf.rect(x, y, width, height)
+}
+
+function drawQuote(pdf, item, x, y, width, height, color, size) {
+  drawBlock(pdf, x, y, width, height, color)
+  pdf.setTextColor(...(color === navy ? paper : ink))
+  let textY = drawParagraph(pdf, `“${item.quote}”`, x + 16, y + 28, width - 30, size)
+  if (item.translation) textY = drawParagraph(pdf, `English: ${item.translation}`, x + 16, textY + 3, width - 30, 9.5)
+  drawLink(pdf, item.publication, item.href, x + 16, y + height - 16, 12)
+  pdf.setTextColor(...ink)
 }
 
 function setBody(pdf, size) {
@@ -251,7 +257,7 @@ function drawLink(pdf, label, href, x, y, size) {
   pdf.text(label, x, y)
   const width = pdf.getTextWidth(label)
   pdf.setDrawColor(pdf.getTextColor())
-  pdf.setLineWidth(size / 16)
+  pdf.setLineWidth(size / 12)
   pdf.line(x, y + size * 0.28, x + width, y + size * 0.28)
   pdf.link(x, y - size, width, size * 1.5, { url: href })
 }
@@ -262,21 +268,7 @@ function drawFooter(pdf, left, right, rightEdge = 567) {
   pdf.text(right, rightEdge, 763, { align: 'right' })
 }
 
-// Overlapping bands, because abutting ones show hairline seams when a viewer antialiases them.
-function drawFade(pdf, color, from, to, opacity) {
-  const steps = 48
-  const end = to > from ? 792 : 0
-  pdf.saveGraphicsState()
-  pdf.setFillColor(...color)
-  for (let step = 0; step < steps; step += 1) {
-    const y = from + (to - from) * step / steps
-    pdf.setGState(new pdf.GState({ opacity: opacity / (steps - opacity * step) }))
-    pdf.rect(0, Math.min(y, end), 612, Math.abs(end - y), 'F')
-  }
-  pdf.restoreGraphicsState()
-}
-
-function drawPhoto(pdf, filename, x, y, width, height, imageX) {
+function drawPhoto(pdf, filename, x, y, width, height) {
   const imageData = readImageData(filename)
   const image = pdf.getImageProperties(imageData)
   const scale = Math.max(width / image.width, height / image.height)
@@ -287,7 +279,7 @@ function drawPhoto(pdf, filename, x, y, width, height, imageX) {
   pdf.addImage(
     imageData,
     'JPEG',
-    imageX ?? x + (width - image.width * scale) / 2,
+    x + (width - image.width * scale) / 2,
     y + (height - image.height * scale) / 2,
     image.width * scale,
     image.height * scale,

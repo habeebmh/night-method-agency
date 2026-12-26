@@ -13,27 +13,32 @@ const images = [
   {
     source: 'public/images/habeeb-live-retouched.webp',
     output: 'live.jpg',
-    maxPixels: 1536,
+    maxPixels: 1300,
   },
   {
     source: 'public/images/booth.webp',
     output: 'booth.jpg',
-    maxPixels: 1700,
+    maxPixels: 1000,
   },
   {
     source: 'public/images/habeeb-portrait-retouched.webp',
     output: 'portrait.jpg',
-    maxPixels: 1536,
+    maxPixels: 850,
   },
   {
     source: 'public/images/stage.webp',
     output: 'stage.jpg',
-    maxPixels: 1800,
+    maxPixels: 700,
   },
   {
     source: 'public/images/street-portrait.webp',
     output: 'street-portrait.jpg',
-    maxPixels: 1400,
+    maxPixels: 800,
+  },
+  {
+    source: 'public/images/city-portrait-2400.webp',
+    output: 'city.jpg',
+    maxPixels: 1200,
   },
 ]
 
@@ -44,14 +49,9 @@ const cutouts = [
     resize: ['-Z', '1200'],
   },
   {
-    source: 'public/images/habeeb-live-cutout.webp',
-    output: 'live-head.png',
-    resize: ['--cropToHeightWidth', '260', '640', '--cropOffset', '170', '440'],
-  },
-  {
     source: 'public/images/habeeb-headphones-cutout.webp',
     output: 'headphones.png',
-    resize: ['-Z', '1000'],
+    resize: ['-Z', '700'],
   },
 ]
 
