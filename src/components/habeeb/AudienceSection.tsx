@@ -6,7 +6,7 @@ export function AudienceSection() {
   return (
     <section id="audience" className={styles.audience}>
       <h2 className="title-l">Audience</h2>
-      <div data-stamp>
+      <div data-arrive="" data-arrive-late>
         <Suspense fallback={<AudienceStatsLoading />}>
           <LiveAudienceStats />
         </Suspense>

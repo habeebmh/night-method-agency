@@ -21,7 +21,7 @@ export function SoundSection() {
         <ul className={styles.platforms}>
           {musicLinks.map((link) => (
             <li key={link.label}>
-              <a className={styles.object} href={link.href} target="_blank" rel="noreferrer"><span className={styles.face} data-stamp>{link.label}</span></a>
+              <a className={styles.object} href={link.href} target="_blank" rel="noreferrer"><span className={styles.face}>{link.label}</span></a>
             </li>
           ))}
         </ul>

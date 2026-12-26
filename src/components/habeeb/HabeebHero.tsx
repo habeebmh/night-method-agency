@@ -8,7 +8,7 @@ const logoSizes = '(max-width: 900px) 94vw, min(59vw, 960px)'
 export function HabeebHero() {
   return (
     <section className={styles.hero}>
-      <div className={styles.stage}>
+      <div className={styles.stage} data-overture="">
         <div className={clsx(styles.object, styles.heroFrame)}>
           <div className={styles.face}>
             <img
@@ -34,19 +34,21 @@ export function HabeebHero() {
             height={705}
           />
         </h1>
-        <img
-          className={clsx(styles.scene, styles.heroFigure)}
-          src="/images/habeeb-live-cutout.webp"
-          srcSet="/images/habeeb-live-cutout-800.webp 800w, /images/habeeb-live-cutout.webp 1536w"
-          sizes={sceneSizes}
-          alt=""
-          width={1536}
-          height={1024}
-        />
+        <div className={styles.figureWindow}>
+          <img
+            className={clsx(styles.scene, styles.heroFigure)}
+            src="/images/habeeb-live-cutout.webp"
+            srcSet="/images/habeeb-live-cutout-800.webp 800w, /images/habeeb-live-cutout.webp 1536w"
+            sizes={sceneSizes}
+            alt=""
+            width={1536}
+            height={1024}
+          />
+        </div>
       </div>
       <div className={styles.heroCopy}>
         <div className={clsx(styles.object, styles.heroCrowd)}>
-          <div className={styles.face} data-stamp>
+          <div className={styles.face}>
             <img
               src="/images/stage.webp"
               srcSet="/images/stage-800.webp 800w, /images/stage.webp 2600w"

@@ -13,22 +13,23 @@ type EpkContactSectionProps = {
 export function EpkContactSection({ isPdfLoading, onPdfClick }: EpkContactSectionProps) {
   return (
     <section id="contact" className={styles.booking}>
-      <h2 className={styles.bookingTitle}>
+      <h2 className={styles.bookingTitle} data-arrive="">
         <span className={styles.line}>Book</span>{' '}
         <span className={clsx(styles.line, styles.bookingName)}>Habeeb.</span>
       </h2>
-      <div className={clsx(styles.object, styles.bookingFigure)}>
+      <div className={clsx(styles.object, styles.bookingFigure)} data-arrive="">
         <div className={styles.face} />
-        <img
-          className={styles.bookingCutout}
-          src="/images/habeeb-headphones-cutout.webp"
-          srcSet="/images/habeeb-headphones-cutout-800.webp 800w, /images/habeeb-headphones-cutout.webp 1024w"
-          sizes="(max-width: 760px) 94vw, 42vw"
-          alt="Retouched portrait of Habeeb with headphones around his neck"
-          width={1024}
-          height={1536}
-          loading="lazy"
-        />
+        <div className={styles.bookingCutout}>
+          <img
+            src="/images/habeeb-headphones-cutout.webp"
+            srcSet="/images/habeeb-headphones-cutout-800.webp 800w, /images/habeeb-headphones-cutout.webp 1024w"
+            sizes="(max-width: 760px) 94vw, 42vw"
+            alt="Retouched portrait of Habeeb with headphones around his neck"
+            width={1024}
+            height={1536}
+            loading="lazy"
+          />
+        </div>
       </div>
       <div className={styles.bookingDetails}>
         <p className="lede">Bookings, press, and management inquiries.</p>

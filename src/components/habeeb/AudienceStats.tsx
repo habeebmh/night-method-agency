@@ -13,6 +13,7 @@ import {
   refreshAndCacheAudienceStats,
 } from '../../services/audienceStatsClient'
 import { ApiSpinner } from '../shared/ApiSpinner'
+import { RollingNumber } from './RollingNumber'
 import styles from './HabeebSections.module.css'
 
 export function LiveAudienceStats() {
@@ -49,6 +50,7 @@ export function LiveAudienceStats() {
 
   return (
     <AudienceStatsGrid
+      isLive
       stats={cache.stats}
       status={isRefreshing ? 'Updating...' : cache.updatedAt ? `Last updated on ${formatAudienceTimestamp(cache.updatedAt)}` : ''}
       showSpinner={isRefreshing}
@@ -67,10 +69,12 @@ export function AudienceStatsLoading() {
 }
 
 function AudienceStatsGrid({
+  isLive = false,
   stats,
   status,
   showSpinner = false,
 }: {
+  isLive?: boolean
   stats: AudienceStats
   status: string
   showSpinner?: boolean
@@ -78,11 +82,11 @@ function AudienceStatsGrid({
   return (
     <div>
       <div className={clsx(styles.object, styles.board)}>
-        <dl className={clsx(styles.face, styles.statsGrid)}>
-          {audienceStatItems(stats).map((stat) => (
+        <dl className={clsx(styles.face, styles.statsGrid, isLive && styles.liveStats)}>
+          {audienceStatItems(stats).map((stat, index) => (
             <div className={styles.stat} key={stat.label}>
               <dt>{stat.label}</dt>
-              <dd>{stat.value}</dd>
+              <dd>{isLive && index === 0 ? <RollingNumber value={stat.value} /> : stat.value}</dd>
             </div>
           ))}
         </dl>

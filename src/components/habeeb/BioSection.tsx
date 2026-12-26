@@ -9,8 +9,8 @@ export function BioSection() {
       <div className={styles.bioText}>
         {habeebBio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
-      <div className={clsx(styles.object, styles.bioPhoto)}>
-        <div className={styles.face} data-stamp>
+      <div className={clsx(styles.object, styles.bioPhoto)} data-arrive="">
+        <div className={styles.face}>
           <img
             src="/images/habeeb-portrait-retouched.webp"
             srcSet="/images/habeeb-portrait-retouched-800.webp 800w, /images/habeeb-portrait-retouched.webp 1024w"

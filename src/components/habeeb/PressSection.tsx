@@ -16,7 +16,7 @@ export function PressSection() {
       </div>
       <div className={styles.wall}>
         <div className={clsx(styles.object, styles.leadPhoto)}>
-          <div className={styles.face} data-stamp>
+          <div className={styles.face}>
             <img
               src="/images/street-portrait.webp"
               srcSet="/images/street-portrait-800.webp 800w, /images/street-portrait.webp 2400w"
@@ -28,8 +28,8 @@ export function PressSection() {
             />
           </div>
         </div>
-        <figure className={clsx(styles.object, styles.quote, styles.leadQuote)}>
-          <div className={styles.face} data-stamp>
+        <figure className={clsx(styles.object, styles.quote, styles.leadQuote)} data-arrive="">
+          <div className={styles.face}>
             <blockquote>“{leadQuote.quote}”</blockquote>
             <figcaption>
               <a className="link lede" href={leadQuote.href} rel="noreferrer" target="_blank">{leadQuote.publication}</a>
@@ -37,8 +37,8 @@ export function PressSection() {
           </div>
         </figure>
         {otherQuotes.map((item) => (
-          <figure className={clsx(styles.object, styles.quote)} key={item.publication}>
-            <div className={styles.face} data-stamp>
+          <figure className={clsx(styles.object, styles.quote)} data-arrive="" key={item.publication}>
+            <div className={styles.face}>
               <blockquote lang={quoteLanguages[item.publication]}>“{item.quote}”</blockquote>
               {item.translation ? <p className={styles.translation}>English: {item.translation}</p> : null}
               <figcaption>
