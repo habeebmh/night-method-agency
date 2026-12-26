@@ -121,8 +121,11 @@ function drawCoverPage(pdf, cache) {
   setBody(pdf, 11)
   pdf.text('Night Method', 45, 42)
   pdf.text('Artist representation', 567, 42, { align: 'right' })
-  drawFramedPhoto(pdf, 'live.jpg', 270, 222, 289, 250)
+  const photo = { x: 176, y: 160, width: 468 }
+  const scale = photo.width / 1536
+  drawFramedPhoto(pdf, 'live.jpg', 270, 222, 289, 250, photo)
   drawPng(pdf, 'logo.png', 32, 60, 500)
+  drawPng(pdf, 'live-head.png', photo.x + 440 * scale, photo.y + 170 * scale, 640 * scale)
 
   let y = 314
   for (const highlight of highlights) y = drawParagraph(pdf, highlight, 45, y, 212, 11) + 1
@@ -158,19 +161,25 @@ function drawAudience(pdf, cache) {
 function drawArtistPage(pdf) {
   drawPaper(pdf)
   drawHeading(pdf, ['An independent', 'sound.'], 45, 86, 41)
-  drawParagraph(pdf, bio.join('\n\n'), 45, 168, 294, 13.5)
-  drawFramedPhoto(pdf, 'portrait.jpg', 372, 56, 188, 314)
-  drawFramedPhoto(pdf, 'booth.jpg', 45, 418, 262, 304)
-  drawHeading(pdf, ['Music with', 'feeling.'], 345, 450, 41)
-  let y = 538
-  for (const sound of sounds) y = drawParagraph(pdf, sound, 345, y, 215, 14) + 12
+  drawBlock(pdf, 45, 150, 299, 262, white)
+  drawParagraph(pdf, bio.join('\n\n'), 63, 180, 266, 13.5)
+  drawFramedPhoto(pdf, 'portrait.jpg', 372, 56, 187, 356)
+  drawHeading(pdf, ['Music with feeling.'], 45, 484, 54)
+  drawBlock(pdf, 45, 512, 232, 210, yellow)
+  let y = 542
+  for (const sound of sounds) {
+    const lines = pdf.setFont('helvetica', 'bold').setFontSize(18).splitTextToSize(sound, 212)
+    drawHeading(pdf, lines, 61, y, 18)
+    y += lines.length * 18 + 18
+  }
+  drawFramedPhoto(pdf, 'stage.jpg', 305, 512, 254, 210)
   drawFooter(pdf, 'Habeeb EPK', '2')
 }
 
 function drawLivePage(pdf) {
   drawPaper(pdf)
   drawHeading(pdf, ['Club music.', 'Human connection.'], 45, 96, 58)
-  drawFramedPhoto(pdf, 'portrait-new.jpg', 45, 186, 206, 309)
+  drawFramedPhoto(pdf, 'booth.jpg', 45, 186, 206, 309)
   drawFramedPhoto(pdf, 'city.jpg', 279, 186, 280, 309)
   drawBlock(pdf, 45, 531, 514, 183, yellow)
   drawHeading(pdf, ['Independent electronic artist and DJ', 'blending underground club culture', 'with emotional storytelling.'], 63, 574, 27)
@@ -224,9 +233,9 @@ function drawBlock(pdf, x, y, width, height, color) {
   pdf.rect(x, y, width, height, 'FD')
 }
 
-function drawFramedPhoto(pdf, filename, x, y, width, height) {
+function drawFramedPhoto(pdf, filename, x, y, width, height, placement) {
   drawBlock(pdf, x, y, width, height, ink)
-  drawPhoto(pdf, filename, x, y, width, height)
+  drawPhoto(pdf, filename, x, y, width, height, placement)
   pdf.rect(x, y, width, height)
 }
 
@@ -274,10 +283,11 @@ function drawFooter(pdf, left, right, rightEdge = 567) {
   pdf.text(right, rightEdge, 763, { align: 'right' })
 }
 
-function drawPhoto(pdf, filename, x, y, width, height) {
+function drawPhoto(pdf, filename, x, y, width, height, placement) {
   const imageData = readImageData(filename)
   const image = pdf.getImageProperties(imageData)
-  const scale = Math.max(width / image.width, height / image.height)
+  const imageWidth = placement?.width ?? Math.max(width, height * image.width / image.height)
+  const imageHeight = imageWidth * image.height / image.width
   pdf.saveGraphicsState()
   pdf.rect(x, y, width, height, null)
   pdf.clip()
@@ -285,10 +295,10 @@ function drawPhoto(pdf, filename, x, y, width, height) {
   pdf.addImage(
     imageData,
     'JPEG',
-    x + (width - image.width * scale) / 2,
-    y + (height - image.height * scale) / 2,
-    image.width * scale,
-    image.height * scale,
+    placement?.x ?? x + (width - imageWidth) / 2,
+    placement?.y ?? y + (height - imageHeight) / 2,
+    imageWidth,
+    imageHeight,
     undefined,
     'FAST',
   )

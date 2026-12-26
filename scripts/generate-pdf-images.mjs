@@ -26,9 +26,9 @@ const images = [
     maxPixels: 850,
   },
   {
-    source: 'public/images/habeeb-portrait-new.webp',
-    output: 'portrait-new.jpg',
-    maxPixels: 850,
+    source: 'public/images/stage.webp',
+    output: 'stage.jpg',
+    maxPixels: 700,
   },
   {
     source: 'public/images/street-portrait.webp',
@@ -47,6 +47,11 @@ const cutouts = [
     source: 'public/images/habeeb-logo-black-border.webp',
     output: 'logo.png',
     resize: ['-Z', '1200'],
+  },
+  {
+    source: 'public/images/habeeb-live-cutout.webp',
+    output: 'live-head.png',
+    resize: ['--cropToHeightWidth', '260', '640', '--cropOffset', '170', '440'],
   },
   {
     source: 'public/images/habeeb-headphones-cutout.webp',

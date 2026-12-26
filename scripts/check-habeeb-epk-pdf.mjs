@@ -66,7 +66,8 @@ for (const stat of audienceStatItems(fallbackAudienceStats)) {
 }
 const cutouts = images.filter((image) => image.format === 'PNG')
 assert.equal(photoFrames.length, 6)
-assert.equal(cutouts.length, 3)
+assert.equal(cutouts.length, 4)
+assert.deepEqual(images.filter((image) => image.page === 1).map((image) => image.format), ['JPEG', 'PNG', 'PNG'], 'Cover must stack photo, logo, figure')
 for (const box of textBoxes) {
   for (const image of [...photoFrames, ...cutouts].filter((item) => item.page === box.page)) {
     const apart = box.x + box.width <= image.x || image.x + image.width <= box.x
