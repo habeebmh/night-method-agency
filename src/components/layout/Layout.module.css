@@ -1,4 +1,4 @@
-.siteShell, .epkShell { min-height: 100vh; background: var(--night); color: var(--ink); }
+.siteShell { min-height: 100vh; background: var(--night); color: var(--ink); }
 .header { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--nav); background: var(--night); border-bottom: 1px solid var(--line); }
 .nav { height: 100%; margin-inline: var(--gut); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 635; letter-spacing: -0.024em; white-space: nowrap; }

@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import type { MouseEventHandler } from 'react'
 import { habeebEmail, habeebPdfHref } from '../../config'
 import { ApiSpinner } from '../shared/ApiSpinner'
@@ -11,19 +12,31 @@ type EpkContactSectionProps = {
 
 export function EpkContactSection({ isPdfLoading, onPdfClick }: EpkContactSectionProps) {
   return (
-    <section id="contact" className={styles.booking} data-drift>
+    <section id="contact" className={styles.booking}>
       <h2 className={styles.bookingTitle}>
-        <span className={styles.line} data-arrive="rise">Book</span>{' '}
-        <span className={styles.line} data-arrive="rise" data-delay="120">Habeeb.</span>
+        <span className={styles.line}>Book</span>{' '}
+        <span className={styles.line}>Habeeb.</span>
       </h2>
-      <div className={styles.bookingFigure}>
+      <div className={clsx(styles.object, styles.bookingFigure)}>
+        <div className={styles.face} />
         <img
+          className={styles.bookingCutout}
           src="/images/habeeb-headphones-cutout.webp"
           srcSet="/images/habeeb-headphones-cutout-800.webp 800w, /images/habeeb-headphones-cutout.webp 1024w"
-          sizes="(max-width: 760px) 100vw, 50vw"
+          sizes="(max-width: 760px) 94vw, 42vw"
           alt="Retouched portrait of Habeeb with headphones around his neck"
           width={1024}
           height={1536}
+          loading="lazy"
+        />
+        <img
+          className={styles.bookingLogo}
+          src="/images/habeeb-logo-black-border.webp"
+          srcSet="/images/habeeb-logo-black-border-800.webp 800w, /images/habeeb-logo-black-border.webp 1600w"
+          sizes="(max-width: 760px) 60vw, 26vw"
+          alt=""
+          width={1600}
+          height={705}
           loading="lazy"
         />
       </div>
@@ -31,8 +44,8 @@ export function EpkContactSection({ isPdfLoading, onPdfClick }: EpkContactSectio
         <p className="lede">Bookings, press, and management inquiries.</p>
         <p>For routing, press materials, performance context, or direct artist inquiries, contact Night Method Agency.</p>
         <div className={styles.actions}>
-          <BrandButton className={styles.emailAction} href={`mailto:${habeebEmail}`}>Email Night Method</BrandButton>
-          <BrandButton variant="secondary" href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-busy={isPdfLoading}>
+          <BrandButton className={clsx(styles.action, styles.emailAction)} href={`mailto:${habeebEmail}`}>Email Night Method</BrandButton>
+          <BrandButton className={clsx(styles.action, styles.plainAction)} variant="secondary" href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-busy={isPdfLoading}>
             {isPdfLoading ? 'Preparing PDF' : 'Download press kit'}
             {isPdfLoading ? <ApiSpinner /> : null}
           </BrandButton>

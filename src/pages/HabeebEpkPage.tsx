@@ -3,6 +3,7 @@ import { AudienceSection } from '../components/habeeb/AudienceSection'
 import { BioSection } from '../components/habeeb/BioSection'
 import { EpkContactSection } from '../components/habeeb/EpkContactSection'
 import { HabeebHero } from '../components/habeeb/HabeebHero'
+import styles from '../components/habeeb/HabeebSections.module.css'
 import { PhotosSection } from '../components/habeeb/PhotosSection'
 import { PressSection } from '../components/habeeb/PressSection'
 import { SnapshotSection } from '../components/habeeb/SnapshotSection'
@@ -10,7 +11,6 @@ import { SoundSection } from '../components/habeeb/SoundSection'
 import { useEpkMotion } from '../components/habeeb/useEpkMotion'
 import { EpkHeader } from '../components/layout/EpkHeader'
 import { Footer } from '../components/layout/Footer'
-import styles from '../components/layout/Layout.module.css'
 import { openHabeebPdf } from '../services/habeebPdf'
 
 export function HabeebEpkPage() {
@@ -22,15 +22,15 @@ export function HabeebEpkPage() {
   }
 
   return (
-    <div className={styles.epkShell}>
+    <div className={`on-paper ${styles.sheet}`}>
       <EpkHeader isPdfLoading={isPdfLoading} onPdfClick={handleHabeebPdfClick} />
       <main ref={page}>
         <HabeebHero />
+        <AudienceSection />
+        <SoundSection />
         <SnapshotSection />
         <BioSection />
-        <SoundSection />
         <PressSection />
-        <AudienceSection />
         <PhotosSection />
         <EpkContactSection isPdfLoading={isPdfLoading} onPdfClick={handleHabeebPdfClick} />
       </main>

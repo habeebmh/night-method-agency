@@ -10,18 +10,18 @@ const musicLinks = [
 export function SoundSection() {
   return (
     <section id="music" className={styles.sound}>
-      <div className={`wrap ${styles.soundIntro}`}>
-        <h2 className={styles.soundTitle} data-arrive="rise">Music with feeling.</h2>
-        <ul className={`lede ${styles.soundList}`}>
+      <div className={styles.soundIntro}>
+        <h2 className={styles.soundTitle}>Music with feeling.</h2>
+        <ul className={styles.soundList}>
           {habeebSounds.map((sound) => <li key={sound}>{sound}</li>)}
         </ul>
       </div>
-      <div className={`wrap ${styles.listen}`}>
+      <div className={styles.listen}>
         <h3 className="title-m">Listen &amp; follow</h3>
         <ul className={styles.platforms}>
           {musicLinks.map((link) => (
             <li key={link.label}>
-              <a href={link.href} target="_blank" rel="noreferrer"><span>{link.label}</span></a>
+              <a className={styles.object} href={link.href} target="_blank" rel="noreferrer"><span className={styles.face} data-stamp>{link.label}</span></a>
             </li>
           ))}
         </ul>

@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import { useEffect, useState } from 'react'
 import {
   audienceStatItems,
@@ -76,14 +77,16 @@ function AudienceStatsGrid({
 }) {
   return (
     <div>
-      <dl className={styles.statsGrid}>
-        {audienceStatItems(stats).map((stat) => (
-          <div className={styles.stat} key={stat.label}>
-            <dt>{stat.label}</dt>
-            <dd>{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className={clsx(styles.object, styles.board)}>
+        <dl className={clsx(styles.face, styles.statsGrid)} data-stamp>
+          {audienceStatItems(stats).map((stat) => (
+            <div className={styles.stat} key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
       <div className={styles.statsStatus} role="status">
         {showSpinner && <ApiSpinner />}
         <p>{status}</p>
