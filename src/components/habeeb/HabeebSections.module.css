@@ -18,7 +18,7 @@
 .object::before { content: ""; position: absolute; inset: 0; z-index: -1; border: var(--edge) solid var(--ink-paper); background: var(--block); transform: translate(var(--offset), var(--offset)); }
 .face { position: relative; display: block; height: 100%; border: var(--edge) solid var(--ink-paper); background: var(--fill); overflow: clip; }
 .face > img { width: 100%; height: 100%; object-fit: cover; }
-.face[data-stamped] { animation: stamp 420ms; }
+.face[data-stamped], [data-stamped] .statsGrid { animation: stamp 420ms; }
 @keyframes stamp {
   0% { transform: none; animation-timing-function: var(--stamp); }
   45% { transform: translate(var(--offset), var(--offset)); animation-timing-function: var(--stamp); }
@@ -171,6 +171,9 @@
   .stage { --logo: var(--frame); }
   .heroCrowd { display: none; }
 
+  .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .liveFacts { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
   .sheet .photos { grid-template-columns: 5fr 7fr; }
   .roomPhoto { grid-column: 1 / -1; aspect-ratio: 1; }
 }
@@ -197,11 +200,11 @@
   .soundIntro { display: contents; }
   .soundTitle { font-size: 10.6vw; white-space: nowrap; }
   .soundList { order: 1; margin-top: 12px; }
-  .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--offset) + 8px) calc(var(--offset) + 12px); font-size: clamp(1.125rem, 5.6vw, 2.25rem); }
+  .platforms { gap: calc(var(--offset) + 8px) calc(var(--offset) + 12px); font-size: clamp(1.125rem, 5.6vw, 2.25rem); }
   .platforms .face { min-height: 56px; align-items: center; padding-block: 8px; }
 
   .liveTitle { font-size: 10.6vw; }
-  .liveFacts { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 0; }
+  .liveFacts { padding: 0; }
 
   .bioTitle { font-size: 15.4vw; white-space: normal; }
 

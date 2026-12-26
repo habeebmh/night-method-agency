@@ -78,7 +78,7 @@ function AudienceStatsGrid({
   return (
     <div>
       <div className={clsx(styles.object, styles.board)}>
-        <dl className={clsx(styles.face, styles.statsGrid)} data-stamp>
+        <dl className={clsx(styles.face, styles.statsGrid)}>
           {audienceStatItems(stats).map((stat) => (
             <div className={styles.stat} key={stat.label}>
               <dt>{stat.label}</dt>
