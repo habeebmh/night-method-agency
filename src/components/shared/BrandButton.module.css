@@ -1,3 +1,43 @@
-.button { display: inline-flex; min-width: 0; min-height: 48px; align-items: center; justify-content: center; gap: 12px; padding: 12px 24px; border: 1px solid var(--p-action); border-radius: 8px; background: var(--p-action); color: var(--p-action-ink); font-size: 16px; font-weight: 400; text-align: center; }
-.button:global(.btn--secondary) { background: transparent; color: inherit; border-color: currentColor; }
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: .78em min(1.42em, 24px);
+  border-radius: .16em;
+  color: var(--night);
+  font-size: 1rem;
+  font-weight: 590;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+.button::before, .button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.button::before { z-index: -1; background: var(--signal); }
+.button::after { z-index: -2; border: 1.5px solid var(--signal); transform-origin: 12% 50%; transform: translate(.18em, .19em); }
+.secondary { color: inherit; }
+.secondary::before { background: transparent; border: 1.5px solid currentColor; }
+.secondary::after { display: none; }
 .button[aria-disabled='true'] { cursor: wait; }
+@media (prefers-reduced-motion: no-preference) {
+  .button::before, .button::after { transition: transform 230ms cubic-bezier(.23, 1, .32, 1); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:not([aria-disabled='true']):hover::before { transform: translate(-1px, -1px); }
+  .button:not([aria-disabled='true']):hover::after { transform: translate(.16em, .16em) rotate(2deg); }
+}
+.button:not([aria-disabled='true']):active::before { transition-duration: 90ms; transform: translate(1px, 1px); }
+.button:not([aria-disabled='true']):active::after { transition-duration: 90ms; transform: translate(.06em, .06em); }
+@media print {
+  .button { color: black; border: 1px solid; }
+  .button::before, .button::after { display: none; }
+}
+@media (forced-colors: active) {
+  .button { border: 1px solid; color: ButtonText; }
+  .button::before, .button::after { display: none; }
+}

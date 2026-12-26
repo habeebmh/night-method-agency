@@ -34,6 +34,7 @@ export function LiveAudienceStats() {
           setCache(freshCache)
         }
       })
+      .catch(() => {})
       .finally(() => {
         if (isMounted) {
           setIsRefreshing(false)
@@ -48,7 +49,7 @@ export function LiveAudienceStats() {
   return (
     <AudienceStatsGrid
       stats={cache.stats}
-      status={isRefreshing ? 'Updating...' : `Last updated on ${formatAudienceTimestamp(cache.updatedAt)}`}
+      status={isRefreshing ? 'Updating...' : cache.updatedAt ? `Last updated on ${formatAudienceTimestamp(cache.updatedAt)}` : ''}
       showSpinner={isRefreshing}
     />
   )

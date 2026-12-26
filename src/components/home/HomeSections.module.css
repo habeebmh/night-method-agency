@@ -1,532 +1,120 @@
 .hero {
-  height: 100svh;
-  padding-top: calc(var(--nav) + 24px);
-  padding-bottom: 24px;
-}
-
-.heroFrame {
   position: relative;
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
   isolation: isolate;
-  overflow: hidden;
-}
-
-.heroVisual {
-  position: absolute;
-  inset: 0;
-}
-
-.heroVisual::after {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: rgb(0 0 0 / 30%);
-  content: '';
-  pointer-events: none;
-}
-
-.heroImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 75%;
-  z-index: 0;
-}
-
-.heroCopy {
-  position: relative;
-  z-index: 2;
-  width: min(560px, 52%);
-  padding: 36px 40px 40px;
-  color: var(--p-inv-ink);
-  background: var(--p-inv-bg);
-}
-
-.heroCopy h1 {
-  max-width: none;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 4.7vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.heroCopy p {
-  max-width: 46ch;
-  margin-top: 24px;
-  font-size: 16px;
-  line-height: 1.55;
-}
-
-.heroAction,
-.contactAction {
-  margin-top: 28px;
-  background: var(--p-action);
-  color: var(--p-action-ink);
-  border-color: var(--p-action);
-}
-
-.work,
-.services,
-.roster {
-  min-height: 100svh;
-  height: 100svh;
-  padding-top: calc(var(--nav) + 32px);
-  padding-bottom: 48px;
-  scroll-margin-top: 0;
-}
-
-.sectionWrap {
-  height: 100%;
+  overflow: clip;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(24px, 3vw, 44px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--nav) + 32px) var(--gut) clamp(32px, 3.6vw, 56px);
+}
+.heroPhoto { position: absolute; inset: var(--nav) 0 0; z-index: -1; overflow: clip; }
+.heroPhoto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; }
+.heroPhoto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top in oklch, var(--night) 4%, oklch(from var(--night) l c h / .78) 42%, oklch(from var(--night) l c h / .64) 54%, transparent 76%); }
+.heroTitle { font-size: clamp(3rem, min(9.5vw, 17.5vh), 13rem); line-height: .92; letter-spacing: -.035em; }
+.heroTitle span { display: block; }
+.heroFoot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.heroFoot p { max-width: 52ch; text-wrap: balance; }
+.heroFoot a { flex-shrink: 0; }
+
+.statement { --booth: min(72vw, 125vh); position: relative; isolation: isolate; padding-bottom: clamp(112px, 14vw, 240px); overflow: clip; }
+.booth { position: relative; z-index: -1; height: var(--booth); overflow: clip; }
+.booth img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.booth::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top in oklch, var(--night), oklch(from var(--night) l c h / .76) 28%, transparent 50%); }
+.statementText { margin: calc(var(--booth) * -.25) var(--gut) 0; font-size: clamp(2.75rem, 7.6vw, 10rem); font-weight: 635; line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
+.statementText span { display: block; }
+.statementText span + span { margin-top: .42em; }
+.statementText span:last-child { color: var(--signal); }
+
+.bookings { display: grid; grid-template-columns: var(--gut) minmax(0, 5fr) minmax(0, 8fr); overflow: clip; }
+.bookingsTitle { grid-area: 1 / 2 / 2 / -1; margin: clamp(40px, 4vw, 72px) 0 0 -.05em; font-size: 22vw; line-height: .86; letter-spacing: -.05em; }
+.room { grid-area: 2 / 3; position: relative; min-height: min(42vw, 74vh); margin-top: 2.8vw; overflow: clip; }
+.room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 55%; }
+.bookingsText { grid-area: 2 / 2; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(24px, 4vw, 80px) clamp(16px, 2.2vw, 48px) clamp(20px, 1.6vw, 40px) 0; }
+.bookingsLead { font-size: clamp(1.75rem, 6.15vw, 9rem); font-weight: 635; line-height: .98; text-wrap: wrap; letter-spacing: -.03em; }
+
+.bookingsText p:last-child, .labelsText p { font-size: clamp(1.125rem, 1.7vw, 2.25rem); line-height: 1.4; text-wrap: balance; }
+
+.labels { overflow: clip; display: grid; grid-template-columns: 50vw minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); padding-right: var(--gut); }
+.peak { position: relative; grid-area: 1 / 1 / 3 / 2; aspect-ratio: 4 / 5; overflow: clip; }
+.peak img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.peak::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom left in oklch, oklch(from var(--night) l c h / .7), transparent 48%), linear-gradient(to top in oklch, var(--night), transparent 22%); }
+.labelsTitle { position: relative; grid-area: 1 / 1 / 2 / -1; z-index: 1; margin: clamp(32px, 4.5vw, 88px) 0 0 39vw; font-size: clamp(3.5rem, 10.6vw, 13rem); line-height: .9; letter-spacing: -.04em; }
+.labelsText { grid-area: 2 / 2; align-self: end; display: grid; gap: clamp(32px, 3.4vw, 64px); padding-block: 48px; }
+.labelsText > div { display: grid; gap: 12px; }
+.labelsText p { max-width: 42ch; text-wrap: balance; }
+
+.contact { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 3vw, 48px); min-height: 100vh; min-height: 100dvh; padding: 40vh var(--gut) clamp(48px, 5vw, 88px); }
+.decks { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+.decks img { position: absolute; top: 0; left: 0; width: 108vw; max-width: none; height: auto; margin-top: -36vw; }
+.decks::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top in oklch, var(--night) 30%, transparent 75%), linear-gradient(to bottom in oklch, var(--night), transparent 22%); }
+.contactTitle { margin-left: -.025em; font-size: clamp(4rem, 15.5vw, 20rem); line-height: .86; letter-spacing: -.045em; }
+.email { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; font-size: clamp(1rem, 4.6vw, 5.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -.024em; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .16em; }
+.email:hover { text-decoration-color: var(--signal); }
+.contactFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+
+@media (max-width: 760px) {
+  .heroPhoto { bottom: 20%; }
+  .heroPhoto img { object-position: 46% 50%; }
+  .heroPhoto::after { background: linear-gradient(to top in oklch, var(--night), oklch(from var(--night) l c h / .55) 34%, transparent 58%); }
+  .heroTitle { font-size: 14.2vw; }
+  .heroTitle span { display: inline; }
+  .heroFoot { flex-direction: column; align-items: flex-start; }
+
+  .statement { --booth: 122vw; }
+  .booth img { object-position: 40% 50%; }
+  .statementText { margin-top: calc(var(--booth) * -.2); font-size: 12.4vw; }
+
+  .bookings { grid-template-columns: minmax(0, 1fr); }
+  .bookingsTitle { grid-area: auto; margin-inline: calc(var(--gut) - .04em) 0; font-size: 22vw; }
+  .room { grid-area: auto; min-height: 116vw; margin: 2.4vw 0 0 var(--gut); }
+  .room img { object-position: 47% 50%; }
+  .bookingsText { grid-area: auto; padding: 32px var(--gut) 64px; }
+
+  .bookingsLead { font-size: 9vw; }
+
+  .labels { display: block; padding: 0; }
+  .peak { margin-right: var(--gut); }
+  .labelsTitle { margin: -.52em var(--gut) 0; font-size: 18vw; }
+  .labelsText { padding: 40px var(--gut) 24px; }
+
+  .contact { padding-top: 72vw; min-height: 0; }
+  .decks img { width: 260vw; left: -100vw; margin-top: -94vw; }
+  .decks::after { background: linear-gradient(to top in oklch, var(--night) 42%, transparent 72%), linear-gradient(to bottom in oklch, var(--night), transparent 22%); }
+  .email { font-size: 5.7vw; }
 }
 
-.sectionTitle,
-.contactTitle {
-  flex: 0 0 auto;
-  max-width: 19ch;
-  margin: 0 0 40px;
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.1vw, 4rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.workGrid {
-  min-height: 0;
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: minmax(0, 1fr);
-  column-gap: 40px;
-}
-
-.workArticle {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  column-gap: 40px;
-}
-
-.workArticle h3,
-.privateRoster h3 {
-  max-width: 26ch;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.workCopy,
-.privateRoster p,
-.contactCopy p {
-  margin-top: 16px;
-  max-width: 58ch;
-  font-size: 17px;
-  line-height: 1.55;
-}
-
-.inlineList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  padding: 0;
-  margin: 20px 0 24px;
-  list-style: none;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--p-muted);
-}
-
-.workImage,
-.rosterImage {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.workImage {
-  grid-column: 2;
-  grid-row: 1 / -1;
-  flex: 1;
-  min-height: 180px;
-}
-
-.workImage img,
-.rosterImage img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.workImage img {
-  object-position: center 80%;
-}
-
-.services {
-  background: var(--p-surface);
-}
-
-.serviceRows {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid color-mix(in srgb, var(--p-ink) 30%, transparent);
-}
-
-.serviceRow {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 40px;
-  padding: 24px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 30%, transparent);
-}
-
-.serviceRow h3 {
-  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
-  line-height: 1.15;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-}
-
-.serviceRow p {
-  max-width: 54ch;
-  font-size: 17px;
-  line-height: 1.55;
-}
-
-.rosterGrid {
-  min-height: 0;
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-}
-
-.rosterImage {
-  display: block;
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.rosterImage img {
-  object-position: center 80%;
-  transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
-}
-
-.rosterImage:hover img {
-  transform: scale(1.025);
-}
-
-.rosterImage:focus-visible {
-  outline: 3px solid var(--p-ink);
-  outline-offset: 5px;
-}
-
-.rosterCopy {
-  grid-column: 2;
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-}
-
-.artistName {
-  font-size: clamp(3rem, 5.5vw, 5.5rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.artistDescription {
-  margin-top: 24px;
-  font-size: 19px;
-  line-height: 1.5;
-}
-
-.artistGenres {
-  margin-top: 8px;
-  margin-bottom: 28px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--p-muted);
-}
-
-.privateRoster {
-  padding-top: 24px;
-  border-top: 1px solid color-mix(in srgb, var(--p-ink) 30%, transparent);
-}
-
-.privateRoster .inlineList {
-  margin-bottom: 0;
-}
-
-.contact {
-  --focus-color: var(--p-action);
-  padding-top: calc(var(--nav) + 32px);
-  padding-bottom: 72px;
-  scroll-margin-top: 0;
-  color: var(--p-inv-ink);
-  background: var(--p-inv-bg);
-}
-
-.contact .sectionWrap {
-  height: auto;
-}
-
-.contactTitle {
-  max-width: none;
-  font-size: clamp(3.25rem, 6.4vw, 6rem);
-  line-height: 1;
-}
-
-.contactGrid {
-  min-height: 0;
-  flex: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-}
-
-.contactCopy {
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-
-.contactCopy p {
-  max-width: 43ch;
-  margin-top: 0;
-}
-
-@media (max-width: 1023px) {
-  .heroCopy {
-    width: 68%;
-    padding: 32px;
-  }
-
-  .heroCopy h1 {
-    font-size: clamp(3rem, 6vw, 4rem);
-  }
-
-  .work,
-  .services,
-  .roster {
-    height: auto;
-    min-height: 100svh;
-  }
-
-  .sectionTitle {
-    margin-bottom: 32px;
-  }
-
-  .workGrid,
-  .rosterGrid,
-  .contactGrid,
-  .serviceRow {
-    gap: 28px;
-  }
-
-  .workGrid {
-    row-gap: 0;
-  }
-
-  .workImage {
-    height: 260px;
-    flex: auto;
-    margin-top: auto;
-  }
-
-  .rosterImage {
-    min-height: 520px;
-  }
-
-  .serviceRows {
-    min-height: 620px;
-  }
-
-  .serviceRow p,
-  .workCopy,
-  .privateRoster p {
-    font-size: 16px;
-  }
-
-}
-
-@media (max-width: 639px) {
-  .heroFrame { flex-direction: column; align-items: stretch; }
-  .heroVisual { position: relative; flex: 1; min-height: 0; }
-  .heroCopy { flex-shrink: 0; }
-
-  .hero {
-    min-height: 0;
-    padding-top: calc(var(--nav) + 16px);
-    padding-bottom: 16px;
-  }
-
-  .heroCopy {
-    width: 100%;
-    padding: 24px;
-  }
-
-  .heroCopy h1 {
-    max-width: 13ch;
-    font-size: clamp(2.2rem, 9.6vw, 3.25rem);
-  }
-
-  .heroCopy p {
-    margin-top: 18px;
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  .heroAction,
-  .contactAction {
-    margin-top: 20px;
-  }
-
-  .work,
-  .services,
-  .roster {
-    min-height: 100svh;
-    padding-top: calc(var(--nav) + 24px);
-    padding-bottom: 40px;
-  }
-
-  .sectionTitle {
-    font-size: 2.5rem;
-    margin-bottom: 32px;
-  }
-
-  .workGrid,
-  .rosterGrid,
-  .contactGrid,
-  .serviceRow {
-    grid-template-columns: 1fr;
-  }
-
-  .workGrid {
-    grid-template-rows: none;
-    gap: 48px;
-  }
-
-  .workArticle {
-    display: flex;
-    flex-direction: column;
-    grid-row: auto;
-  }
-
-  .workArticle h3 {
-    font-size: 1.6rem;
-  }
-
-  .workImage {
-    height: 250px;
-    min-height: 0;
-  }
-
-  .inlineList {
-    gap: 6px 16px;
-    font-size: 13px;
-  }
-
-  .serviceRows {
-    min-height: 0;
-  }
-
-  .serviceRow {
-    gap: 16px;
-    padding: 28px 0;
-  }
-
-  .serviceRow h3 {
-    font-size: 1.75rem;
-  }
-
-  .rosterImage {
-    min-height: 0;
-    aspect-ratio: 4 / 5;
-  }
-
-  .rosterCopy,
-  .rosterImage {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .rosterCopy {
-    gap: 40px;
-  }
-
-  .artistName {
-    font-size: 3.5rem;
-  }
-
-  .artistDescription {
-    margin-top: 16px;
-    font-size: 18px;
-  }
-
-  .contactTitle {
-    font-size: clamp(2.6rem, 10.9vw, 4rem);
-    letter-spacing: -0.04em;
-  }
-
-  .contactGrid {
-    min-height: 0;
-    gap: 40px;
-  }
-
-}
-
-@media (max-height: 700px) and (min-width: 640px) {
-  .heroCopy {
-    padding: 24px 32px;
-  }
-
-  .heroCopy h1 {
-    font-size: 2.75rem;
-    max-width: 14ch;
-  }
-
-  .heroCopy p {
-    margin-top: 16px;
-  }
-
-  .heroAction {
-    margin-top: 16px;
+@media screen and (prefers-reduced-motion: no-preference) {
+  .heroPhoto img { animation: settle 1800ms var(--ease) both; }
+  .heroTitle span, .heroFoot { animation: rise 900ms var(--ease) both; }
+  .heroTitle span + span { animation-delay: 110ms; }
+  .heroFoot { animation-delay: 260ms; }
+
+  [data-arrive] { transition: transform 1100ms var(--ease), opacity 700ms var(--ease), clip-path 1100ms var(--ease); }
+  .statementText [data-arrive], .contactTitle[data-arrive] { clip-path: inset(-10% -5% -25%); }
+  .statementText [data-arrive='waiting'], .contactTitle[data-arrive='waiting'] { opacity: 0; transform: translateY(.5em); clip-path: inset(-10% -5% 70%); }
+  .peak { clip-path: inset(0); }
+  .peak[data-arrive='waiting'] { clip-path: inset(0 45% 0 0); }
+
+  @supports (animation-timeline: view()) {
+    .statement { view-timeline: --booth; }
+    .booth { position: sticky; top: var(--nav); height: calc(100vh - var(--nav)); height: calc(100dvh - var(--nav)); animation: open linear both; animation-timeline: --booth; animation-range: entry 0% entry 95%; }
+    .booth img { animation: push linear both; animation-timeline: --booth; }
+    .booth::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg in oklch, var(--night) 48%, oklch(from var(--night) l c h / .45)); opacity: .84; animation: dim linear both; animation-timeline: --booth; animation-range: contain 0% contain 28%; }
+    .statementText { margin-top: -26vh; font-size: clamp(2.75rem, 8.6vw, 11rem); }
+    .statementText span + span { margin-top: .7em; }
+    .room { animation: climb linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    .room img, .peak img { animation: drift linear both; animation-timeline: view(); }
+    .labelsTitle { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .rosterImage img {
-    transition: none;
-  }
-
-  .rosterImage:hover img {
-    transform: none;
-  }
-}
-/* Shared heading scale keeps the artist and contact actions clear in the page hierarchy. */
-.sectionTitle, .contactTitle { font-size: clamp(32px, 3.4vw, 48px); }
-.artistName { font-size: clamp(28px, 2.5vw, 36px); }
-@media (min-width: 1024px) {
-  .work, .services, .roster, .contact { padding-bottom: 72px; }
-  .workGrid, .rosterGrid, .contactGrid, .serviceRow { column-gap: 24px; }
-}
-@media (max-width: 639px) { .hero { padding-bottom: 24px; } }
+@keyframes settle { from { transform: scale(1.14); } }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes open { from { clip-path: inset(16% 24% 0); } to { clip-path: inset(0); } }
+@keyframes push { from { transform: scale(1.02); } to { transform: scale(1.22); } }
+@keyframes dim { from { opacity: 0; } }
+@keyframes drift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
+@keyframes climb { from { transform: translateY(2.5vw); } to { transform: none; } }
+@keyframes slide { from { transform: translateX(9vw); } to { transform: none; } }

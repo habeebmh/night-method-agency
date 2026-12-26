@@ -3,34 +3,27 @@ import styles from './HabeebSections.module.css'
 
 export function SnapshotSection() {
   return (
-    <section id="live" className={`${styles.section} ${styles.liveSection}`}>
-      <div className={`wrap ${styles.liveWrap}`}>
-        <div className={styles.liveIntro}>
-          <img
-            className={styles.liveWordmark}
-            src="/images/habeeb-logo-black-border.webp"
-            alt=""
-            width={1600}
-            height={705}
-            loading="lazy"
-          />
-          <h2 data-moment="word-highlight" className={styles.sectionTitle}>Club music.<br />Human connection.</h2>
-          <p>Independent electronic artist and DJ blending underground club culture with emotional storytelling.</p>
-          <ul className={styles.highlights} aria-label="Artist highlights">
-            {habeebHighlights.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </div>
-        <div data-scroll-photo className={styles.livePhoto}>
-          <img
-            src="/images/habeeb-headphones-retouched.webp"
-            srcSet="/images/habeeb-headphones-retouched-800.webp 800w, /images/habeeb-headphones-retouched.webp 1024w"
-            sizes="(max-width: 639px) calc(100vw - 48px), 90vw"
-            alt="Retouched portrait of Habeeb with headphones around his neck"
-            width={1024}
-            height={1536}
-            loading="lazy"
-          />
-        </div>
+    <section id="live" className={styles.live}>
+      <h2 className={styles.liveTitle}>
+        <span className={styles.line} data-arrive="rise">Club music.</span>{' '}
+        <span className={styles.line} data-arrive="rise" data-delay="120">Human connection.</span>
+      </h2>
+      <div className={styles.liveFacts}>
+        <p className={styles.liveIntro} data-arrive="settle">Independent electronic artist and DJ blending underground club culture with emotional storytelling.</p>
+        <ul className="lede" aria-label="Artist highlights">
+          {habeebHighlights.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </div>
+      <div className={styles.livePhoto} data-drift data-arrive="open">
+        <img
+          src="/images/booth.webp"
+          srcSet="/images/booth-800.webp 800w, /images/booth.webp 1600w"
+          sizes="(max-width: 760px) 100vw, 60vw"
+          width={1600}
+          height={2400}
+          alt="Habeeb DJing at Sunset Sessions surrounded by a crowd"
+          loading="lazy"
+        />
       </div>
     </section>
   )

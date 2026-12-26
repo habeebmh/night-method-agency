@@ -5,39 +5,36 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 function App() {
-  const { pathname } = useLocation()
-  useEffect(() => {
-    const main = document.querySelector('main')
-    if (!main) return
-    let disposed = false
-    let unmount: (() => void) | undefined
-    Object.assign(window, { __momentsManual: true })
-    const motionPath = '/assets/taste/motion/motion.js'
-    const momentsPath = '/assets/taste/moments/moments.js'
-    void Promise.all([import(/* @vite-ignore */ motionPath), import(/* @vite-ignore */ momentsPath)])
-      .then(async ([motion, moments]) => {
-        if (disposed) return
-        motion.refresh()
-        unmount = () => moments.unmountAll(main)
-        await moments.mountAll(main)
-        if (disposed) unmount()
-      })
-      .catch(() => { /* The page remains readable if optional motion cannot load. */ })
-    return () => { disposed = true; unmount?.() }
-  }, [pathname])
+  const { pathname, hash } = useLocation()
   useEffect(() => {
     const isEpk = pathname === '/habeeb'
-    const title = isEpk ? 'Habeeb: electronic artist & DJ | Night Method' : 'Night Method: artist management for independent artists'
+    const isNotFound = !isEpk && pathname !== '/'
+    const title = isEpk ? 'Habeeb: electronic artist & DJ | Night Method' : isNotFound ? 'Page not found | Night Method' : 'Night Method: artist management and bookings'
     const description = isEpk
       ? 'Habeeb is an independent electronic artist and DJ from Dallas, Texas. Music, biography, audience, press and booking contacts.'
-      : 'Night Method is an artist management office supporting independent artists and producers with development, release campaigns and live strategy.'
+      : 'Night Method is an artist management office. Bookings, label inquiries and press.'
     document.title = title
     document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', title)
     document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', description)
     document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.setAttribute('content', `https://nightmethodagency.com/images/${isEpk ? 'habeeb-headphones-retouched' : 'stage'}.webp`)
-    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', `https://nightmethodagency.com${isEpk ? '/habeeb' : '/'}`)
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!isNotFound) {
+      canonical?.setAttribute('href', `https://nightmethodagency.com${isEpk ? '/habeeb' : '/'}`)
+      return
+    }
+    canonical?.removeAttribute('href')
+    const robots = document.createElement('meta')
+    robots.name = 'robots'
+    robots.content = 'noindex'
+    document.head.append(robots)
+    return () => robots.remove()
   }, [pathname])
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   return <Routes>
     <Route path="/" element={<HomePage />} />
