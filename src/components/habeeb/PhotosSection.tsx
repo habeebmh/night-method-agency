@@ -21,7 +21,7 @@ export function PhotosSection() {
           <img
             src="/images/city-portrait-2400.webp"
             srcSet="/images/city-portrait-800.webp 800w, /images/city-portrait-2400.webp 2400w"
-            sizes="(max-width: 760px) 94vw, 68vw"
+            sizes="(max-width: 900px) 94vw, 48vw"
             width={2400}
             height={1600}
             alt="FO room and crowd seen from the booth"
@@ -34,7 +34,7 @@ export function PhotosSection() {
           <img
             src="/images/habeeb-portrait-new.webp"
             srcSet="/images/habeeb-portrait-new-800.webp 800w, /images/habeeb-portrait-new.webp 1067w"
-            sizes="(max-width: 760px) 40vw, 32vw"
+            sizes="(max-width: 900px) 40vw, 24vw"
             width={1067}
             height={1600}
             alt="Studio portrait of Habeeb in a black shirt, one hand at his chin"
@@ -47,7 +47,7 @@ export function PhotosSection() {
           <img
             src="/images/duo.webp"
             srcSet="/images/duo-800.webp 800w, /images/duo.webp 1599w"
-            sizes="(max-width: 760px) 54vw, 46vw"
+            sizes="(max-width: 900px) 54vw, 26vw"
             width={1599}
             height={2400}
             alt="Habeeb among a crowd celebrating in a club"
