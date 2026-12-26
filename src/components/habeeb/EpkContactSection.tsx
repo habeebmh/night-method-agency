@@ -15,7 +15,7 @@ export function EpkContactSection({ isPdfLoading, onPdfClick }: EpkContactSectio
     <section id="contact" className={styles.booking}>
       <h2 className={styles.bookingTitle}>
         <span className={styles.line}>Book</span>{' '}
-        <span className={styles.line}>Habeeb.</span>
+        <span className={clsx(styles.line, styles.bookingName)}>Habeeb.</span>
       </h2>
       <div className={clsx(styles.object, styles.bookingFigure)}>
         <div className={styles.face} />
@@ -27,16 +27,6 @@ export function EpkContactSection({ isPdfLoading, onPdfClick }: EpkContactSectio
           alt="Retouched portrait of Habeeb with headphones around his neck"
           width={1024}
           height={1536}
-          loading="lazy"
-        />
-        <img
-          className={styles.bookingLogo}
-          src="/images/habeeb-logo-black-border.webp"
-          srcSet="/images/habeeb-logo-black-border-800.webp 800w, /images/habeeb-logo-black-border.webp 1600w"
-          sizes="(max-width: 760px) 60vw, 26vw"
-          alt=""
-          width={1600}
-          height={705}
           loading="lazy"
         />
       </div>
