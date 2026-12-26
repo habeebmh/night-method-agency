@@ -4,7 +4,6 @@ import { useEffect, useState, type MouseEventHandler } from 'react'
 import { Link } from 'react-router-dom'
 import { habeebPdfHref } from '../../config'
 import { ApiSpinner } from '../shared/ApiSpinner'
-import { BrandButton } from '../shared/BrandButton'
 import epkStyles from './EpkHeader.module.css'
 import styles from './Layout.module.css'
 
@@ -28,11 +27,11 @@ export function EpkHeader({ isPdfLoading, onPdfClick }: EpkHeaderProps) {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <nav className={styles.nav} aria-label="Artist navigation">
         <Link className={styles.brand} to="/">Night Method</Link>
-        <div className={clsx(styles.navAction, epkStyles.actions)}>
-          <BrandButton href="#contact">Book Habeeb</BrandButton>
-          <BrandButton variant="secondary" href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-label={isPdfLoading ? 'Preparing press kit PDF' : 'Download press kit PDF'} aria-busy={isPdfLoading}>
-            {isPdfLoading ? <ApiSpinner /> : <Download size={16} aria-hidden="true" />}<span>PDF</span>
-          </BrandButton>
+        <div className={epkStyles.actions}>
+          <a className={epkStyles.book} href="#contact">Book Habeeb</a>
+          <a className={epkStyles.download} href={habeebPdfHref} onClick={onPdfClick} target="_blank" rel="noreferrer" aria-label={isPdfLoading ? 'Preparing press kit PDF' : 'Download press kit PDF'} aria-busy={isPdfLoading}>
+            {isPdfLoading ? <ApiSpinner /> : <Download size={20} aria-hidden="true" />}
+          </a>
         </div>
       </nav>
     </header>
