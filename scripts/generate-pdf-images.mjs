@@ -11,19 +11,47 @@ const outDirs = [outDir, functionOutDir]
 
 const images = [
   {
-    source: 'public/images/booth.webp',
-    output: 'booth.jpg',
-    maxPixels: 1300,
+    source: 'public/images/habeeb-live-retouched.webp',
+    output: 'live.jpg',
+    maxPixels: 1536,
   },
   {
-    source: 'public/images/street-portrait.webp',
-    output: 'street-portrait.jpg',
-    maxPixels: 1000,
+    source: 'public/images/booth.webp',
+    output: 'booth.jpg',
+    maxPixels: 1700,
+  },
+  {
+    source: 'public/images/habeeb-portrait-retouched.webp',
+    output: 'portrait.jpg',
+    maxPixels: 1536,
   },
   {
     source: 'public/images/stage.webp',
     output: 'stage.jpg',
-    maxPixels: 1200,
+    maxPixels: 1800,
+  },
+  {
+    source: 'public/images/street-portrait.webp',
+    output: 'street-portrait.jpg',
+    maxPixels: 1400,
+  },
+]
+
+const cutouts = [
+  {
+    source: 'public/images/habeeb-logo-black-border.webp',
+    output: 'logo.png',
+    resize: ['-Z', '1200'],
+  },
+  {
+    source: 'public/images/habeeb-live-cutout.webp',
+    output: 'live-head.png',
+    resize: ['--cropToHeightWidth', '260', '640', '--cropOffset', '170', '440'],
+  },
+  {
+    source: 'public/images/habeeb-headphones-cutout.webp',
+    output: 'headphones.png',
+    resize: ['-Z', '1000'],
   },
 ]
 
@@ -52,4 +80,18 @@ for (const image of images) {
   }
 }
 
-console.log(`Generated ${images.length} PDF image assets in ${outDirs.join(', ')}`)
+for (const cutout of cutouts) {
+  for (const directory of outDirs) {
+    execFileSync('sips', [
+      '-s',
+      'format',
+      'png',
+      ...cutout.resize,
+      resolve(root, cutout.source),
+      '--out',
+      resolve(directory, cutout.output),
+    ])
+  }
+}
+
+console.log(`Generated ${images.length + cutouts.length} PDF image assets in ${outDirs.join(', ')}`)
