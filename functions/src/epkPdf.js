@@ -65,23 +65,23 @@ function drawCoverPage(pdf, backgroundImage) {
   drawImage(pdf, backgroundImage, 0, 0, 612, 792)
   pdf.saveGraphicsState()
   pdf.setGState(new pdf.GState({ opacity: 0.18 }))
-  pdf.setFillColor(10, 9, 8)
+  pdf.setFillColor(10, 10, 19)
   pdf.rect(0, 0, 612, 792, 'F')
   for (let y = 0; y < 288; y += 1) {
     pdf.setGState(new pdf.GState({ opacity: 0.6 * (1 - y / 288) }))
     pdf.rect(0, y, 612, 1, 'F')
   }
   pdf.restoreGraphicsState()
-  pdf.setFillColor(10, 9, 8)
+  pdf.setFillColor(10, 10, 19)
   pdf.rect(0, 610, 612, 182, 'F')
-  pdf.setTextColor(245, 241, 232)
+  pdf.setTextColor(244, 242, 234)
   pdf.setDrawColor(92, 91, 87)
   drawBrand(pdf)
   pdf.setFont('helvetica', 'bold')
-  pdf.setTextColor(199, 255, 92)
+  pdf.setTextColor(246, 215, 50)
   pdf.setFontSize(9)
   pdf.text('ELECTRONIC PRESS KIT / DALLAS, TEXAS', 45, 107)
-  pdf.setTextColor(245, 241, 232)
+  pdf.setTextColor(244, 242, 234)
   pdf.setFontSize(102)
   pdf.text('HABEEB', 41, 202)
   pdf.setFont('helvetica', 'normal')
@@ -113,9 +113,9 @@ function drawBioPage(pdf, bioImage) {
 }
 
 function drawSoundPage(pdf, cache) {
-  pdf.setFillColor(16, 16, 14)
+  pdf.setFillColor(10, 10, 19)
   pdf.rect(0, 0, 612, 792, 'F')
-  pdf.setTextColor(245, 241, 232)
+  pdf.setTextColor(244, 242, 234)
   pdf.setDrawColor(82, 81, 77)
   pdf.setFont('helvetica', 'normal')
   pdf.setFontSize(9)
@@ -141,11 +141,11 @@ function drawSoundPage(pdf, cache) {
   audienceStatItems(cache.stats).forEach((stat, index) => {
     const y = 198 + index * 48
     pdf.setFont('helvetica', 'normal')
-    pdf.setTextColor(199, 255, 92)
+    pdf.setTextColor(246, 215, 50)
     pdf.setFontSize(28)
     pdf.text(stat.value, 330, y)
     pdf.setFont('helvetica', 'normal')
-    pdf.setTextColor(245, 241, 232)
+    pdf.setTextColor(244, 242, 234)
     pdf.setFontSize(8)
     pdf.text(pdf.splitTextToSize(stat.label, 100), 567, y - 7, { align: 'right', lineHeightFactor: 1.3 })
     pdf.line(330, y + 12, 567, y + 12)
@@ -168,7 +168,7 @@ function drawSoundPage(pdf, cache) {
     pdf.link(45, y - 14, 522, 35, { url: link.href })
   })
 
-  pdf.setFillColor(35, 35, 31)
+  pdf.setFillColor(21, 20, 33)
   pdf.rect(45, 637, 522, 93, 'F')
   pdf.setFont('helvetica', 'normal')
   pdf.setFontSize(20)
@@ -182,9 +182,9 @@ function drawSoundPage(pdf, cache) {
 }
 
 function drawPaper(pdf) {
-  pdf.setFillColor(245, 241, 232)
+  pdf.setFillColor(241, 239, 230)
   pdf.rect(0, 0, 612, 792, 'F')
-  pdf.setTextColor(17, 17, 17)
+  pdf.setTextColor(17, 16, 26)
   pdf.setDrawColor(195, 195, 195)
   pdf.setLineWidth(0.5)
 }
