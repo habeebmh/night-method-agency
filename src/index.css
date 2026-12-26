@@ -1,13 +1,13 @@
 @import "tailwindcss";
 :root {
-  --night: oklch(0.17 0.035 262);
-  --night-raised: oklch(0.22 0.04 262);
-  --paper: oklch(0.95 0.01 262);
-  --ink: oklch(0.96 0.008 262);
-  --ink-paper: oklch(0.2 0.035 262);
-  --muted: oklch(0.76 0.025 262);
-  --muted-paper: oklch(0.42 0.03 262);
-  --signal: oklch(0.68 0.19 28);
+  --night: oklch(0.15 0.02 285);
+  --night-raised: oklch(0.2 0.025 285);
+  --paper: oklch(0.95 0.012 95);
+  --ink: oklch(0.96 0.01 95);
+  --ink-paper: oklch(0.18 0.02 285);
+  --muted: oklch(0.76 0.02 285);
+  --muted-paper: oklch(0.42 0.02 285);
+  --signal: oklch(0.88 0.17 98);
   --line: oklch(1 0 0 / 0.14);
   --line-paper: oklch(0 0 0 / 0.14);
   --gut: 80px;
