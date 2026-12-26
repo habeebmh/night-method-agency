@@ -79,6 +79,12 @@ const pressQuotes = [
     translation: 'A track that celebrates community, belonging, and the energy that arises when different people share the same rhythm.',
     href: 'https://beatforbeat.com.br/site/habeeb-apresenta-o-novo-single-stick-together-pela-hh-records/',
   },
+  {
+    publication: 'Grauu',
+    quote: 'Tech house ritimleri ve jackin house melodileri, enerjik bas hatlarıyla birleşerek akıcı bir akış yaratıyor.',
+    translation: 'Tech house rhythms and jackin house melodies combine with energetic basslines to create a smooth flow.',
+    href: 'https://grauu.com/habeeb-blocked',
+  },
 ]
 
 const mediaPhotosHref = 'https://www.dropbox.com/scl/fo/w9zi2bpj6bmju437i6o9f/ABbZlK82duliRSiwDjpLbpU?rlkey=1xtwl2anlcdf1xr5rtsztf0nd&dl=0'
@@ -98,6 +104,9 @@ export function generateHabeebPdf(cache) {
     unit: 'pt',
   })
 
+  registerFont(pdf, 'FamiljenGrotesk-Regular.ttf', 'normal')
+  registerFont(pdf, 'FamiljenGrotesk-Bold.ttf', 'bold')
+
   drawCoverPage(pdf, cache)
   pdf.addPage('letter', 'portrait')
   drawArtistPage(pdf)
@@ -109,6 +118,11 @@ export function generateHabeebPdf(cache) {
   drawBookingPage(pdf)
 
   return pdf
+}
+
+function registerFont(pdf, filename, style) {
+  pdf.addFileToVFS(filename, readFileSync(resolve(assetsDir, filename)).toString('base64'))
+  pdf.addFont(filename, 'Familjen Grotesk', style)
 }
 
 function readImageData(filename) {
@@ -141,7 +155,7 @@ function drawCoverPage(pdf, cache) {
 function drawAudience(pdf, cache) {
   const [lead, ...others] = audienceStatItems(cache.stats)
   drawBlock(pdf, 45, 506, 290, 120, yellow)
-  pdf.setFont('helvetica', 'bold')
+  pdf.setFont('Familjen Grotesk', 'bold')
   pdf.setFontSize(100)
   drawHeading(pdf, [lead.value], 57, 582, Math.min(90, 100 * 264 / pdf.getTextWidth(lead.value)))
   setBody(pdf, 13)
@@ -160,15 +174,15 @@ function drawAudience(pdf, cache) {
 
 function drawArtistPage(pdf) {
   drawPaper(pdf)
-  drawHeading(pdf, ['An independent', 'sound.'], 45, 86, 41)
+  drawHeading(pdf, ['An independent', 'sound.'], 45, 88, 45)
   drawBlock(pdf, 45, 150, 299, 262, white)
-  drawParagraph(pdf, bio.join('\n\n'), 63, 180, 266, 13.5)
+  drawParagraph(pdf, bio.join('\n\n'), 63, 181, 258, 14)
   drawFramedPhoto(pdf, 'portrait.jpg', 372, 56, 187, 356)
-  drawHeading(pdf, ['Music with feeling.'], 45, 484, 54)
+  drawHeading(pdf, ['Music with feeling.'], 45, 486, 62)
   drawBlock(pdf, 45, 512, 232, 210, yellow)
   let y = 542
   for (const sound of sounds) {
-    const lines = pdf.setFont('helvetica', 'bold').setFontSize(18).splitTextToSize(sound, 212)
+    const lines = pdf.setFont('Familjen Grotesk', 'bold').setFontSize(18).splitTextToSize(sound, 212)
     drawHeading(pdf, lines, 61, y, 18)
     y += lines.length * 18 + 18
   }
@@ -178,7 +192,7 @@ function drawArtistPage(pdf) {
 
 function drawLivePage(pdf) {
   drawPaper(pdf)
-  drawHeading(pdf, ['Club music.', 'Human connection.'], 45, 96, 58)
+  drawHeading(pdf, ['Club music.', 'Human connection.'], 45, 98, 62)
   drawFramedPhoto(pdf, 'booth.jpg', 45, 186, 206, 309)
   drawFramedPhoto(pdf, 'city.jpg', 279, 186, 280, 309)
   drawBlock(pdf, 45, 531, 514, 183, yellow)
@@ -189,15 +203,16 @@ function drawLivePage(pdf) {
 
 function drawPressPage(pdf) {
   drawPaper(pdf)
-  drawHeading(pdf, ['In the press.'], 45, 92, 58)
-  drawBlock(pdf, 45, 124, 304, 214, yellow)
-  drawHeading(pdf, leadQuote.lines, 63, 162, 29)
-  drawLink(pdf, leadQuote.publication, leadQuote.href, 63, 318, 12)
-  drawFramedPhoto(pdf, 'street-portrait.jpg', 377, 124, 182, 214)
-  drawQuote(pdf, pressQuotes[0], 45, 370, 270, 112, white, 14)
-  drawQuote(pdf, pressQuotes[1], 343, 370, 216, 106, white, 14)
-  drawQuote(pdf, pressQuotes[2], 45, 518, 232, 204, white, 13)
-  drawQuote(pdf, pressQuotes[3], 305, 508, 254, 214, navy, 13)
+  drawHeading(pdf, ['In the press.'], 45, 92, 62)
+  drawBlock(pdf, 45, 124, 304, 180, yellow)
+  drawHeading(pdf, leadQuote.lines, 63, 156, 27)
+  drawLink(pdf, leadQuote.publication, leadQuote.href, 63, 288, 12)
+  drawFramedPhoto(pdf, 'street-portrait.jpg', 377, 124, 182, 180)
+  drawQuote(pdf, pressQuotes[0], 45, 332, 244, 104, white, 13.5)
+  drawQuote(pdf, pressQuotes[2], 45, 460, 244, 150, white, 12)
+  drawQuote(pdf, pressQuotes[1], 45, 634, 244, 88, white, 13.5)
+  drawQuote(pdf, pressQuotes[3], 317, 332, 242, 196, navy, 13.5)
+  drawQuote(pdf, pressQuotes[4], 317, 552, 242, 170, white, 12.5)
   drawFooter(pdf, 'Habeeb EPK', '4')
 }
 
@@ -205,12 +220,12 @@ function drawBookingPage(pdf) {
   pdf.setFillColor(...yellow)
   pdf.rect(0, 0, 612, 792, 'F')
   pdf.setTextColor(...ink)
-  drawHeading(pdf, ['Book Habeeb.'], 42, 112, 82)
-  drawBlock(pdf, 290, 250, 269, 326, sky)
-  drawPng(pdf, 'headphones.png', 269.5, 141, 290)
-  pdf.lines([[0, 326], [269, 0], [0, -326]], 290, 250)
-  drawPng(pdf, 'logo.png', 38, 250, 290)
-  drawParagraph(pdf, 'Bookings, press, and management inquiries.', 45, 450, 200, 22)
+  drawHeading(pdf, ['Book'], 41, 132, 136)
+  drawOutlinedHeading(pdf, 'Habeeb.', 42, 262, 144)
+  drawBlock(pdf, 290, 336, 269, 240, sky)
+  drawPng(pdf, 'headphones.png', 269.5, 286, 290)
+  pdf.lines([[0, 240], [269, 0], [0, -240]], 290, 336)
+  drawParagraph(pdf, 'Bookings, press, and management inquiries.', 45, 360, 215, 25)
   drawBlock(pdf, 45, 606, 514, 114, white)
   const contact = 'This EPK was prepared by Night Method Agency for Habeeb. For routing, press materials, performance context, or direct artist inquiries, contact'
   const y = drawParagraph(pdf, contact, 63, 634, 480, 13)
@@ -249,14 +264,29 @@ function drawQuote(pdf, item, x, y, width, height, color, size) {
 }
 
 function setBody(pdf, size) {
-  pdf.setFont('helvetica', 'normal')
+  pdf.setFont('Familjen Grotesk', 'normal')
   pdf.setFontSize(size)
 }
 
 function drawHeading(pdf, lines, x, y, size) {
-  pdf.setFont('helvetica', 'bold')
+  pdf.setFont('Familjen Grotesk', 'bold')
   pdf.setFontSize(size)
   pdf.text(lines, x, y, { charSpace: size * -0.035, lineHeightFactor: 1 })
+}
+
+function drawOutlinedHeading(pdf, text, x, y, size) {
+  const options = { charSpace: size * -0.02, renderingMode: 'fillThenStroke' }
+  pdf.setFont('Familjen Grotesk', 'bold')
+  pdf.setFontSize(size)
+  pdf.setDrawColor(...ink)
+  pdf.setLineWidth(9)
+  pdf.setLineJoin('round')
+  pdf.text(text, x + 7, y + 7, options)
+  pdf.text(text, x, y, options)
+  pdf.setTextColor(...white)
+  pdf.text(text, x, y, { ...options, renderingMode: 'fill' })
+  pdf.setTextColor(...ink)
+  pdf.setLineJoin('miter')
 }
 
 function drawParagraph(pdf, text, x, y, width, size) {
@@ -267,7 +297,7 @@ function drawParagraph(pdf, text, x, y, width, size) {
 }
 
 function drawLink(pdf, label, href, x, y, size) {
-  pdf.setFont('helvetica', 'bold')
+  pdf.setFont('Familjen Grotesk', 'bold')
   pdf.setFontSize(size)
   pdf.text(label, x, y)
   const width = pdf.getTextWidth(label)

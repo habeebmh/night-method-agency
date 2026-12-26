@@ -56,7 +56,7 @@ const cutouts = [
   {
     source: 'public/images/habeeb-headphones-cutout.webp',
     output: 'headphones.png',
-    resize: ['-Z', '700'],
+    resize: ['--resampleWidth', '480', '--cropToHeightWidth', '481', '480', '--cropOffset', '110', '0'],
   },
 ]
 

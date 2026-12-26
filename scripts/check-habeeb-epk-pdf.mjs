@@ -22,7 +22,7 @@ jsPDF.API.events.push(['initialized', function () {
     assert(bottom <= (y === 763 ? 763 : 730), `Text collides with footer: ${lines[0]}`)
     text.push(lines.join(' '))
     const top = y - this.getFontSize()
-    textBoxes.push({ page: this.getCurrentPageInfo().pageNumber, label: lines[0], x: left, y: top, width, height: bottom - top })
+    textBoxes.push({ page: this.getCurrentPageInfo().pageNumber, label: lines[0], x: left, y: top, width, height: bottom - top, capTop: y - this.getFontSize() * 0.7 })
     return original.call(this, value, x, y, options)
   }
   const rect = this.rect
@@ -53,6 +53,8 @@ for (const expected of [
   'Fast club rhythms with nostalgic melody',
   'Tech House, UK Speed Garage, Bassline, and melodic club records',
   'captures the feeling of a perfect summer night.',
+  'enerjik bas hatlarıyla birleşerek akıcı bir akış yaratıyor.',
+  'melodies combine with energetic basslines to create a smooth flow.',
   'Public profile data refreshed Nov',
   'prepared by Night Method Agency for Habeeb',
   'bookings@nightmethodagency.com',
@@ -66,7 +68,7 @@ for (const stat of audienceStatItems(fallbackAudienceStats)) {
 }
 const cutouts = images.filter((image) => image.format === 'PNG')
 assert.equal(photoFrames.length, 6)
-assert.equal(cutouts.length, 4)
+assert.equal(cutouts.length, 3)
 assert.deepEqual(images.filter((image) => image.page === 1).map((image) => image.format), ['JPEG', 'PNG', 'PNG'], 'Cover must stack photo, logo, figure')
 for (const box of textBoxes) {
   for (const image of [...photoFrames, ...cutouts].filter((item) => item.page === box.page)) {
@@ -75,10 +77,21 @@ for (const box of textBoxes) {
     assert(apart, `Text touches an image: ${box.label}`)
   }
 }
-const logo = images.find((image) => image.format === 'PNG' && image.page === 1)
+for (const [index, box] of textBoxes.entries()) {
+  for (const other of textBoxes.slice(index + 1).filter((item) => item.page === box.page && item.label !== box.label)) {
+    const apart = box.x + box.width <= other.x || other.x + other.width <= box.x
+      || box.y + box.height <= other.capTop || other.y + other.height <= box.capTop
+    assert(apart, `Text overlaps text: ${box.label} / ${other.label}`)
+  }
+}
+const logoRatio = pdf.getImageProperties(readFileSync(new URL('../functions/assets/pdf/logo.png', import.meta.url)))
+const logos = cutouts.filter((image) => Math.abs(image.width / image.height - logoRatio.width / logoRatio.height) < 0.001)
+assert.deepEqual(logos.map((image) => image.page), [1], 'Logo must be on the cover only')
+const [logo] = logos
 assert(logo.x >= 0 && logo.y >= 0 && logo.x + logo.width <= 612, 'Logo is cropped by the page')
 assert(!text.some((value) => /^habeeb$/i.test(value)), 'The name must be the logo, not type')
 
+assert(['normal', 'bold'].every((style) => pdf.getFontList()['Familjen Grotesk']?.includes(style)), 'Familjen Grotesk is not registered')
 const raw = pdf.output()
 const clean = stripPdfMetadata(raw)
 assert.equal(Buffer.byteLength(clean, 'latin1'), Buffer.byteLength(raw, 'latin1'))
@@ -107,4 +120,4 @@ assert.equal(cleanedJpeg.readUInt16BE(cleanedJpeg.length - 2), 0xffd9)
 assert.deepEqual(stripJpegMetadata(cleanedJpeg), cleanedJpeg)
 assert.throws(() => stripJpegMetadata(Buffer.from('not a JPEG')))
 
-console.log('EPK PDF checks passed: 5 letter pages, content bounds, text clear of images, copy, stats, logo, image resolution, links, metadata, JPEG, and xref offsets.')
+console.log('EPK PDF checks passed: 5 letter pages, content bounds, text clear of images and other text, font, copy, stats, logo, image resolution, links, metadata, JPEG, and xref offsets.')
