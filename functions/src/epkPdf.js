@@ -98,7 +98,7 @@ export function generateHabeebPdf(cache) {
     unit: 'pt',
   })
 
-  drawCoverPage(pdf)
+  drawCoverPage(pdf, cache)
   pdf.addPage('letter', 'portrait')
   drawArtistPage(pdf)
   pdf.addPage('letter', 'portrait')
@@ -106,7 +106,7 @@ export function generateHabeebPdf(cache) {
   pdf.addPage('letter', 'portrait')
   drawPressPage(pdf)
   pdf.addPage('letter', 'portrait')
-  drawAudiencePage(pdf, cache)
+  drawBookingPage(pdf)
 
   return pdf
 }
@@ -116,20 +116,43 @@ function readImageData(filename) {
   return `data:image/jpeg;base64,${image}`
 }
 
-function drawCoverPage(pdf) {
+function drawCoverPage(pdf, cache) {
   drawPaper(pdf)
   setBody(pdf, 11)
   pdf.text('Night Method', 45, 42)
   pdf.text('Artist representation', 567, 42, { align: 'right' })
-  drawFramedPhoto(pdf, 'live.jpg', 190, 222, 370, 374)
+  drawFramedPhoto(pdf, 'live.jpg', 270, 222, 289, 250)
   drawPng(pdf, 'logo.png', 32, 60, 500)
 
-  let y = 338
-  for (const highlight of highlights) y = drawParagraph(pdf, highlight, 45, y, 125, 11.5) + 3
-  drawHeading(pdf, ['Listen & follow'], 45, 468, 15)
-  links.forEach((link, index) => drawLink(pdf, link.label, link.href, 45, 492 + index * 21, 11.5))
-  drawParagraph(pdf, 'Independent electronic artist and DJ from Dallas, Texas building emotional club records across Tech House, UK Speed Garage, Bassline, and melodic dance music.', 45, 654, 510, 17)
+  let y = 314
+  for (const highlight of highlights) y = drawParagraph(pdf, highlight, 45, y, 212, 11) + 1
+  drawHeading(pdf, ['Listen & follow'], 45, 414, 15)
+  links.forEach((link, index) => {
+    drawLink(pdf, link.label, link.href, 45 + Math.floor(index / 3) * 110, 436 + (index % 3) * 20, 11.5)
+  })
+  drawAudience(pdf, cache)
+  drawParagraph(pdf, 'Independent electronic artist and DJ from Dallas, Texas building emotional club records across Tech House, UK Speed Garage, Bassline, and melodic dance music.', 45, 682, 514, 13.5)
   drawFooter(pdf, 'Electronic press kit', 'Night Method Agency')
+}
+
+function drawAudience(pdf, cache) {
+  const [lead, ...others] = audienceStatItems(cache.stats)
+  drawBlock(pdf, 45, 506, 290, 120, yellow)
+  pdf.setFont('helvetica', 'bold')
+  pdf.setFontSize(100)
+  drawHeading(pdf, [lead.value], 57, 582, Math.min(90, 100 * 264 / pdf.getTextWidth(lead.value)))
+  setBody(pdf, 13)
+  pdf.text(lead.label, 60, 612)
+  drawBlock(pdf, 357, 506, 202, 120, white)
+  others.forEach((stat, index) => {
+    const y = 506 + index * 40
+    if (index > 0) pdf.line(357, y, 559, y)
+    drawHeading(pdf, [stat.value], 369, y + 28, 22)
+    setBody(pdf, 10)
+    pdf.text(stat.label, 548, y + 26, { align: 'right' })
+  })
+  setBody(pdf, 9)
+  pdf.text(`Public profile data refreshed ${formatAudienceTimestamp(cache.updatedAt)}.`, 45, 650)
 }
 
 function drawArtistPage(pdf) {
@@ -147,10 +170,11 @@ function drawArtistPage(pdf) {
 function drawLivePage(pdf) {
   drawPaper(pdf)
   drawHeading(pdf, ['Club music.', 'Human connection.'], 45, 96, 58)
-  drawFramedPhoto(pdf, 'city.jpg', 45, 186, 514, 322)
-  drawFramedPhoto(pdf, 'stage.jpg', 300, 548, 259, 174)
-  drawParagraph(pdf, 'Independent electronic artist and DJ blending underground club culture with emotional storytelling.', 45, 564, 225, 14)
-  drawLink(pdf, 'Media Photos', mediaPhotosHref, 45, 716, 14)
+  drawFramedPhoto(pdf, 'portrait-new.jpg', 45, 186, 206, 309)
+  drawFramedPhoto(pdf, 'city.jpg', 279, 186, 280, 309)
+  drawBlock(pdf, 45, 531, 514, 183, yellow)
+  drawHeading(pdf, ['Independent electronic artist and DJ', 'blending underground club culture', 'with emotional storytelling.'], 63, 574, 27)
+  drawLink(pdf, 'Media Photos', mediaPhotosHref, 63, 690, 15)
   drawFooter(pdf, 'Habeeb EPK', '3')
 }
 
@@ -168,38 +192,20 @@ function drawPressPage(pdf) {
   drawFooter(pdf, 'Habeeb EPK', '4')
 }
 
-function drawAudiencePage(pdf, cache) {
-  drawPaper(pdf)
+function drawBookingPage(pdf) {
   pdf.setFillColor(...yellow)
-  pdf.rect(0, 420, 612, 372, 'F')
-  drawHeading(pdf, ['Audience'], 45, 82, 44)
-  const [lead, ...others] = audienceStatItems(cache.stats)
-  drawBlock(pdf, 45, 108, 514, 178, white)
-  pdf.setFont('helvetica', 'bold')
-  pdf.setFontSize(100)
-  drawHeading(pdf, [lead.value], 59, 232, Math.min(148, 100 * 480 / pdf.getTextWidth(lead.value)))
-  setBody(pdf, 14)
-  pdf.text(lead.label, 63, 272)
-  drawBlock(pdf, 45, 312, 514, 66, white)
-  others.forEach((stat, index) => {
-    const x = 45 + index * 514 / 3
-    if (index > 0) pdf.line(x, 312, x, 378)
-    drawHeading(pdf, [stat.value], x + 18, 346, 28)
-    setBody(pdf, 10.5)
-    pdf.text(stat.label, x + 18, 364)
-  })
-  setBody(pdf, 9)
-  pdf.text(`Public profile data refreshed ${formatAudienceTimestamp(cache.updatedAt)}.`, 45, 407)
-
-  drawHeading(pdf, ['Book', 'Habeeb.'], 45, 490, 68)
-  drawBlock(pdf, 45, 582, 296, 134, white)
+  pdf.rect(0, 0, 612, 792, 'F')
+  pdf.setTextColor(...ink)
+  drawHeading(pdf, ['Book Habeeb.'], 42, 112, 82)
+  drawBlock(pdf, 290, 250, 269, 326, sky)
+  drawPng(pdf, 'headphones.png', 269.5, 141, 290)
+  pdf.lines([[0, 326], [269, 0], [0, -326]], 290, 250)
+  drawPng(pdf, 'logo.png', 38, 250, 290)
+  drawParagraph(pdf, 'Bookings, press, and management inquiries.', 45, 450, 200, 22)
+  drawBlock(pdf, 45, 606, 514, 114, white)
   const contact = 'This EPK was prepared by Night Method Agency for Habeeb. For routing, press materials, performance context, or direct artist inquiries, contact'
-  const y = drawParagraph(pdf, contact, 61, 607, 262, 11.5)
-  drawLink(pdf, 'bookings@nightmethodagency.com', 'mailto:bookings@nightmethodagency.com', 61, y + 10, 15.5)
-  drawBlock(pdf, 380, 500, 179, 216, sky)
-  drawPng(pdf, 'headphones.png', 367, 425.5, 194)
-  pdf.lines([[0, 216], [179, 0], [0, -216]], 380, 500)
-  drawPng(pdf, 'logo.png', 432, 672, 146)
+  const y = drawParagraph(pdf, contact, 63, 634, 480, 13)
+  drawLink(pdf, 'bookings@nightmethodagency.com', 'mailto:bookings@nightmethodagency.com', 63, y + 14, 22)
   drawFooter(pdf, 'Night Method Agency', '5')
 }
 

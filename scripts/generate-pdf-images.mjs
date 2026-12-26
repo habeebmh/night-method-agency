@@ -26,9 +26,9 @@ const images = [
     maxPixels: 850,
   },
   {
-    source: 'public/images/stage.webp',
-    output: 'stage.jpg',
-    maxPixels: 700,
+    source: 'public/images/habeeb-portrait-new.webp',
+    output: 'portrait-new.jpg',
+    maxPixels: 850,
   },
   {
     source: 'public/images/street-portrait.webp',

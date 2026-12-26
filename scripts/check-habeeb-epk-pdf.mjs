@@ -60,7 +60,9 @@ for (const expected of [
   assert(text.some((value) => value.includes(expected)), `Missing text: ${expected}`)
 }
 for (const stat of audienceStatItems(fallbackAudienceStats)) {
-  assert(text.includes(stat.value) && text.includes(stat.label), `Missing stat: ${stat.label}`)
+  for (const label of [stat.value, stat.label]) {
+    assert.deepEqual(textBoxes.filter((box) => box.label === label).map((box) => box.page), [1], `Stat must be on page 1 only: ${label}`)
+  }
 }
 const cutouts = images.filter((image) => image.format === 'PNG')
 assert.equal(photoFrames.length, 6)
