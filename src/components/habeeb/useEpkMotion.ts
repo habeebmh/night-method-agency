@@ -22,10 +22,12 @@ export function useEpkMotion(page: RefObject<HTMLElement | null>) {
     if (!root || reducedMotion.matches) return
 
     const drifting = [...root.querySelectorAll<HTMLElement>('[data-drift]')]
+    const coarsePointer = window.matchMedia('(pointer: coarse)')
+    let width = window.innerWidth
+    let viewport = window.innerHeight
     let request = 0
     const syncDrift = () => {
       request = 0
-      const viewport = window.innerHeight
       for (const element of drifting) {
         const { top, height } = element.getBoundingClientRect()
         const progress = (viewport - top) / (viewport + height)
@@ -34,6 +36,14 @@ export function useEpkMotion(page: RefObject<HTMLElement | null>) {
     }
     const schedule = () => {
       if (!request) request = requestAnimationFrame(syncDrift)
+    }
+
+    // Safari resizes innerHeight as its toolbar collapses; reacting to that makes the photos jump mid-scroll.
+    const remeasure = () => {
+      if (coarsePointer.matches && window.innerWidth === width) return
+      width = window.innerWidth
+      viewport = window.innerHeight
+      schedule()
     }
 
     const playing = new Set<Animation>()
@@ -58,7 +68,7 @@ export function useEpkMotion(page: RefObject<HTMLElement | null>) {
       cancelAnimationFrame(request)
       observer.disconnect()
       window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      window.removeEventListener('resize', remeasure)
       window.removeEventListener('pageshow', schedule)
       reducedMotion.removeEventListener('change', stop)
       playing.forEach((animation) => animation.cancel())
@@ -68,7 +78,7 @@ export function useEpkMotion(page: RefObject<HTMLElement | null>) {
     syncDrift()
     root.querySelectorAll('[data-arrive]').forEach((element) => observer.observe(element))
     window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
+    window.addEventListener('resize', remeasure)
     window.addEventListener('pageshow', schedule)
     reducedMotion.addEventListener('change', stop)
     return stop

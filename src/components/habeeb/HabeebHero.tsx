@@ -2,6 +2,7 @@ import { BrandButton } from '../shared/BrandButton'
 import styles from './HabeebSections.module.css'
 
 const heroSizes = '(max-width: 760px), (max-aspect-ratio: 5/4) 170vw, 69vw'
+const logoSizes = '(max-width: 760px), (max-aspect-ratio: 5/4) min(92vw, 1040px), min(64vw, 1040px)'
 
 export function HabeebHero() {
   return (
@@ -19,7 +20,17 @@ export function HabeebHero() {
             height={1024}
           />
           <div className={styles.heroNameTrack}>
-            <h1 className={styles.heroName} id="main-content" tabIndex={-1}>Habeeb</h1>
+            <h1 className={styles.heroName} id="main-content" tabIndex={-1}>
+              <img
+                src="/images/habeeb-logo-black-border.webp"
+                srcSet="/images/habeeb-logo-black-border-800.webp 800w, /images/habeeb-logo-black-border.webp 1600w"
+                sizes={logoSizes}
+                alt="Habeeb"
+                fetchPriority="high"
+                width={1600}
+                height={705}
+              />
+            </h1>
           </div>
           <img
             className={styles.heroFigure}

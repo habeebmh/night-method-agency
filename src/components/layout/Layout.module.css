@@ -8,7 +8,7 @@
 .navAction { display: inline-flex; align-items: center; gap: 16px; }
 .mobileMenu { display: none; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 32px var(--gut); background: var(--night-raised); color: var(--ink); font-size: 14px; }
-.notFound { min-height: 100vh; min-height: 100dvh; padding: calc(var(--nav) + 80px) var(--gut) 80px; display: grid; align-content: center; gap: 32px; }
+.notFound { min-height: 100vh; min-height: 100svh; padding: calc(var(--nav) + 80px) var(--gut) 80px; display: grid; align-content: center; gap: 32px; }
 .notFound a { width: fit-content; }
 @media (max-width: 1023px) { .navLinks { gap: 20px; } .brand { font-size: 18px; } }
 @media (max-width: 767px) {

@@ -1,9 +1,10 @@
 .hero {
   --scene: 69vw;
+  --tuck: .26;
   display: grid;
   grid-template-columns: var(--scene) 1fr;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   min-height: calc(var(--scene) * .667 + 130px);
   overflow: clip;
 }
@@ -13,8 +14,9 @@
 .heroPhoto, .heroFigure { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .heroPhoto { mask-image: linear-gradient(transparent 5%, black 16%); }
 .heroFigure { pointer-events: none; }
-.heroNameTrack { position: absolute; left: var(--gut); bottom: calc(100% - var(--scene) * .175); transform: translateY(calc((var(--p, .5) - .5) * 30vh)); }
-.heroName { margin-left: -.05em; font-size: calc((var(--scene) - var(--gut) - 3vw) / 3.2); line-height: .9; letter-spacing: -.04em; white-space: nowrap; animation: name-arrive 1100ms var(--ease) both; }
+.heroNameTrack { position: absolute; left: var(--gut); bottom: calc(100% - var(--scene) * var(--tuck)); width: min(var(--scene) - var(--gut) - 2vw, 1040px, (max(100svh, var(--scene) * .667 + 130px) - var(--scene) * (.667 - var(--tuck)) - var(--nav) - 16px) * 2.27); transform: translateY(calc((var(--p, .5) - .5) * 30svh)); }
+.heroName { animation: name-arrive 1100ms var(--ease) both; }
+.heroName img { width: 100%; height: auto; }
 .heroCopy { position: relative; isolation: isolate; display: grid; align-content: end; justify-items: start; gap: 16px; overflow: clip; padding: calc(var(--nav) + 24px) var(--gut) clamp(40px, 5vw, 88px) clamp(20px, 2.4vw, 48px); }
 .heroCopy::before { content: ""; position: absolute; inset: 35% 0 0; z-index: -1; background: linear-gradient(transparent, oklch(from var(--night) l c h / .9) 62%); }
 .heroCopy::after { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(var(--nav) * 2); background: linear-gradient(oklch(from var(--night) l c h / .8) 45%, transparent); }
@@ -59,7 +61,7 @@
 .press cite { font-style: normal; }
 .pressIntro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; padding-bottom: clamp(32px, 4vw, 64px); }
 .pressIntro p { color: var(--muted); }
-.leadPress { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 110vh; min-height: 110dvh; }
+.leadPress { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 110vh; min-height: 110svh; }
 .leadPhoto { position: absolute; inset: 0; z-index: -1; overflow: clip; }
 .leadPhoto::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, oklch(from var(--night) l c h / .8) 55%, var(--night)); }
 .leadPhoto img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; transform: scale(calc(1.07 - var(--p, .5) * .06)); transform-origin: 42% 34%; }
@@ -103,7 +105,7 @@
   isolation: isolate;
   overflow: clip;
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -136,8 +138,9 @@
 
 @media (max-width: 760px), (max-aspect-ratio: 5/4) {
   .hero {
-    --scene: max(104vw, min(170vw, 118vh));
-    --sky: max(var(--nav), min(var(--scene) * .18, 14vh));
+    --scene: max(104vw, min(170vw, 118svh));
+    --tuck: .21;
+    --sky: max(var(--nav), min(var(--scene) * .18, 14svh));
     display: flex;
     flex-direction: column;
     height: auto;
@@ -146,8 +149,7 @@
   }
   .heroStage { height: calc(var(--sky) + var(--scene) * .6667); max-height: calc(100svh - 232px); min-height: calc(var(--scene) * .45); }
   .heroScene { top: var(--sky); bottom: auto; left: calc(50% - .485 * var(--scene)); }
-  .heroNameTrack { left: calc(.485 * var(--scene)); bottom: calc(100% - var(--scene) * .165); transform: translate(-50%, calc((var(--p, .5) - .5) * 16vh)); }
-  .heroName { margin-left: 0; font-size: min(28.5vw, var(--scene) * .168); }
+  .heroNameTrack { left: calc(.485 * var(--scene)); width: min(100vw - 40px, 1040px, (var(--sky) - var(--nav) + var(--scene) * var(--tuck) - 12px) * 2.27); transform: translate(-50%, calc((var(--p, .5) - .5) * 16svh)); }
   .heroCopy { flex: 1; align-content: center; gap: 8px; padding: 24px var(--gut) 28px; }
   .heroCopy::before, .heroCopy::after, .heroCrowd { display: none; }
   .heroCopy .heroRole { font-size: clamp(1.25rem, 3.4vw, 2rem); line-height: 1.2; }
