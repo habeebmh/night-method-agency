@@ -1,18 +1,42 @@
-import { useEffect, type RefObject } from 'react'
+import { useLayoutEffect, type RefObject } from 'react'
+
+const heroImageDeadline = 1200
+const mostlyVisible = 0.4
 
 export function useEpkMotion(page: RefObject<HTMLElement | null>) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!page.current) return
 
-    const observer = new IntersectionObserver((entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue
-        observer.unobserve(target)
-        target.toggleAttribute('data-stamped', true)
-      }
-    }, { rootMargin: '0px 0px -20% 0px' })
+    const stage = page.current.querySelector<HTMLElement>('[data-overture]')
+    const openHero = () => stage?.setAttribute('data-overture', 'in')
+    stage?.setAttribute('data-overture', 'waiting')
+    const deadline = window.setTimeout(openHero, heroImageDeadline)
+    const heroImages = [...(stage?.querySelectorAll('img') ?? [])]
+    void Promise.allSettled(heroImages.map((image) => image.decode())).then(openHero)
 
-    page.current.querySelectorAll('[data-stamp]').forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
+    const targets = page.current.querySelectorAll<HTMLElement>('[data-arrive]')
+    // Targets are only held back from inside the callback, so a missing or silent observer leaves them visible.
+    const observer = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          let turn = 0
+          for (const { boundingClientRect, intersectionRatio, isIntersecting, target } of entries) {
+            const isTooEarly = target.hasAttribute('data-arrive-late') && intersectionRatio < mostlyVisible - 0.01
+            if (!isIntersecting || isTooEarly) {
+              target.setAttribute('data-arrive', 'waiting')
+              continue
+            }
+            observer?.unobserve(target)
+            if (boundingClientRect.bottom > 0) (target as HTMLElement).style.setProperty('--turn', String(turn++))
+            target.setAttribute('data-arrive', 'in')
+          }
+        }, { rootMargin: '100000px 0px -12% 0px', threshold: [0, mostlyVisible] })
+      : null
+    targets.forEach((target) => observer?.observe(target))
+
+    return () => {
+      window.clearTimeout(deadline)
+      observer?.disconnect()
+      targets.forEach((target) => target.setAttribute('data-arrive', ''))
+    }
   }, [page])
 }

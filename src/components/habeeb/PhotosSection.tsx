@@ -16,8 +16,8 @@ export function PhotosSection() {
           </BrandButton>
         ) : null}
       </div>
-      <div className={clsx(styles.object, styles.roomPhoto)}>
-        <div className={styles.face} data-stamp>
+      <div className={clsx(styles.object, styles.roomPhoto)} data-arrive="">
+        <div className={styles.face}>
           <img
             src="/images/city-portrait-2400.webp"
             srcSet="/images/city-portrait-800.webp 800w, /images/city-portrait-2400.webp 2400w"
@@ -29,8 +29,8 @@ export function PhotosSection() {
           />
         </div>
       </div>
-      <div className={clsx(styles.object, styles.studioPhoto)}>
-        <div className={styles.face} data-stamp>
+      <div className={clsx(styles.object, styles.studioPhoto)} data-arrive="">
+        <div className={styles.face}>
           <img
             src="/images/habeeb-portrait-new.webp"
             srcSet="/images/habeeb-portrait-new-800.webp 800w, /images/habeeb-portrait-new.webp 1067w"
@@ -42,8 +42,8 @@ export function PhotosSection() {
           />
         </div>
       </div>
-      <div className={clsx(styles.object, styles.clubPhoto)}>
-        <div className={styles.face} data-stamp>
+      <div className={clsx(styles.object, styles.clubPhoto)} data-arrive="">
+        <div className={styles.face}>
           <img
             src="/images/duo.webp"
             srcSet="/images/duo-800.webp 800w, /images/duo.webp 1599w"

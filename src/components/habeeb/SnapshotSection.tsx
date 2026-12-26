@@ -12,13 +12,13 @@ export function SnapshotSection() {
       <div className={styles.liveFacts}>
         <p className={styles.liveIntro}>Independent electronic artist and DJ blending underground club culture with emotional storytelling.</p>
         <div className={styles.object}>
-          <ul className={clsx(styles.face, styles.highlights)} aria-label="Artist highlights" data-stamp>
+          <ul className={clsx(styles.face, styles.highlights)} aria-label="Artist highlights">
             {habeebHighlights.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </div>
       </div>
-      <div className={clsx(styles.object, styles.livePhoto)}>
-        <div className={styles.face} data-stamp>
+      <div className={clsx(styles.object, styles.livePhoto)} data-arrive="">
+        <div className={styles.face}>
           <img
             src="/images/booth.webp"
             srcSet="/images/booth-800.webp 800w, /images/booth.webp 1600w"
